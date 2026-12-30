@@ -540,7 +540,7 @@ function editName(){
   const h=document.querySelector("h1");h.textContent="";
   const i=el("input",{value:S.name??"",maxLength:40},h);i.setAttribute("aria-label","Your name");
   let done=false;
-  const finish=keep=>{if(done)return;done=true;const n=i.value.trim();if(keep&&n){S.name=n;draw()}else greet()};
+  const finish=keep=>{if(done)return;done=true;const n=i.value.trim();if(keep&&n){const changed=n!==S.name;S.name=n;draw();if(changed&&window.siTrack)window.siTrack("name_change")}else greet()};
   i.onblur=()=>finish(true);
   i.onkeydown=e=>{if(e.key!=="Enter"&&e.key!=="Escape")return;finish(e.key==="Enter");h.querySelector(".pen")?.focus()};
   i.focus();i.select();
@@ -675,6 +675,7 @@ $("go").onclick=()=>{
   const n=$("wname").value.trim();if(!n)return;
   S.name=n;try{localStorage.setItem("welcomed","1")}catch(e){}
   draw();document.documentElement.classList.remove("welcoming");
+  if(window.siTrack)window.siTrack("welcome");
   const w=$("welcome");w.classList.add("leave");setTimeout(()=>w.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:500);
 };
 $("target").value=S.target??"";
@@ -689,9 +690,33 @@ if(!seen||!S.name){document.documentElement.classList.add("welcoming");$("wname"
 if(!window.supabase){$("account").hidden=true;return}
 const db=window.supabase.createClient("https://ienvacjlytqmojpyjaxp.supabase.co","sb_publishable_Qqte0u6GC5o5QY8QOK56Zw_i511iWkY",
   {global:{fetch:(u,o)=>fetch(u,{...o,keepalive:o?.method==="POST"})}});
-let user=null,timer,last="";
+let user=null,timer,vTimer,last="",vLast="";
 const say=t=>$("sync").textContent=$("psync").textContent=t;
 const owner=v=>{try{if(v===undefined)return localStorage.getItem("owner");localStorage.setItem("owner",v)}catch(e){}};
+const visitorId=()=>{
+  try{
+    let id=localStorage.getItem("siscore_visitor_id");
+    if(!id){id=(crypto.randomUUID?crypto.randomUUID():"v-"+Date.now()+"-"+Math.random().toString(36).slice(2,10));localStorage.setItem("siscore_visitor_id",id)}
+    return id;
+  }catch(e){return "v-"+Date.now()+"-"+Math.random().toString(36).slice(2,10)}
+};
+async function recordActivity(eventType){
+  const name=(S.name||"").trim();
+  if(!name)return;
+  const now=JSON.stringify(S);
+  if(!eventType&&now===vLast)return;
+  try{
+    const {error}=await db.rpc("record_visitor_activity",{
+      p_visitor_id:visitorId(),
+      p_welcome_name:name,
+      p_event_type:eventType||null,
+      p_data:JSON.parse(now)
+    });
+    if(!error)vLast=now;
+    else console.warn("Activity log skipped:",error.message);
+  }catch(e){console.warn("Activity log error:",e)}
+}
+window.siTrack=ev=>{clearTimeout(vTimer);recordActivity(ev)};
 async function save(){
   if(!user)return true;
   const now=JSON.stringify(S);
@@ -701,10 +726,23 @@ async function save(){
   last=now;say("Saved to "+user.email);return true;
 }
 const local=update;
-update=()=>{local();if(user){clearTimeout(timer);timer=setTimeout(save,800)}};
+update=()=>{
+  local();
+  if(user){clearTimeout(timer);timer=setTimeout(save,800)}
+  if(S.name){clearTimeout(vTimer);vTimer=setTimeout(()=>recordActivity(null),1200)}
+};
 async function start(){
   const {data:{session}}=await db.auth.getSession();
-  if(!session)return;
+  if(!session){
+    if(S.name){
+      let logged=false;try{logged=sessionStorage.getItem("si_visit_logged")==="1"}catch(e){}
+      if(!logged){
+        try{sessionStorage.setItem("si_visit_logged","1")}catch(e){}
+        recordActivity("visit");
+      }
+    }
+    return;
+  }
   $("auth").textContent="Sign out";
   const {data,error}=await db.from("saves").select("data").eq("user_id",session.user.id).maybeSingle();
   if(error){console.error(error);say("Signed in, but your saved marks couldn’t load. Refresh to retry.");return}
@@ -721,8 +759,17 @@ async function start(){
   draw();
   if(data&&!keepLocal)last=JSON.stringify(S);
   else{clearTimeout(timer);await save()}
+  if(!S.name)S.name=user.user_metadata?.full_name||user.user_metadata?.name||user.email.split("@")[0];
+  let gLogged=false;try{gLogged=sessionStorage.getItem("si_google_logged")===user.id}catch(e){}
+  if(!gLogged){
+    try{sessionStorage.setItem("si_google_logged",user.id);sessionStorage.setItem("si_visit_logged","1")}catch(e){}
+    recordActivity("google_signin");
+  }
 }
-function flush(){if(user){clearTimeout(timer);save()}}
+function flush(){
+  if(user){clearTimeout(timer);save()}
+  if(S.name){clearTimeout(vTimer);recordActivity(null)}
+}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 addEventListener("pagehide",flush);
 $("auth").onclick=async()=>{
@@ -736,7 +783,7 @@ $("auth").onclick=async()=>{
   if(!await save())return;
   const {error}=await db.auth.signOut();
   if(error){say("Sign out failed: "+error.message);return}
-  try{localStorage.removeItem("cgpa3");localStorage.removeItem("owner");localStorage.removeItem("welcomed")}catch(e){}
+  try{localStorage.removeItem("cgpa3");localStorage.removeItem("owner");localStorage.removeItem("welcomed");localStorage.removeItem("siscore_visitor_id");sessionStorage.removeItem("si_visit_logged");sessionStorage.removeItem("si_google_logged")}catch(e){}
   location.reload();
 };
 start();
