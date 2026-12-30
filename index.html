@@ -93,6 +93,7 @@ footer b{color:var(--acc)}
 #target{display:block;width:100%;margin-top:.5rem}
 #hm,#need{font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:.6rem .8rem;margin:.75rem 0 0}
 #hm:empty{display:none}
+#account{margin-bottom:.75rem}#auth{width:100%;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--card);color:var(--ink)}
 </style>
 <script>
 (()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}
@@ -101,7 +102,7 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 </head>
 <body>
 <main>
-<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Calculate your score</h1><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
+<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Calculate your score</h1><div id="account"><button type="button" id="auth">Sign in with Google</button><p class="lab" id="sync" role="status">Optional: sign in to sync your marks across devices.</p></div><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
 <section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output>
 <div class="tiles"><div><b id="pct">–</b>Percentage</div><div><b id="info">0</b>Credits counted</div></div>
 <div class="acts"><button id="copy">Copy result</button><button id="reset">Reset</button></div><p class="lab" id="hm"></p></section>
@@ -371,6 +372,53 @@ themeButton();
 $("target").value=S.target??"";
 $("target").oninput=()=>{S.target=$("target").value;update()};
 draw();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script>
+(()=>{
+if(!window.supabase){$("account").hidden=true;return}
+const db=window.supabase.createClient("https://ienvacjlytqmojpyjaxp.supabase.co","sb_publishable_Qqte0u6GC5o5QY8QOK56Zw_i511iWkY");
+let user=null,timer,last="";
+const say=t=>$("sync").textContent=t;
+const owner=v=>{try{if(v===undefined)return localStorage.getItem("owner");localStorage.setItem("owner",v)}catch(e){}};
+async function save(){
+  if(!user)return true;
+  const now=JSON.stringify(S);
+  if(now===last)return true;
+  const {error}=await db.from("saves").upsert({user_id:user.id,data:JSON.parse(now)});
+  if(error){console.error(error);say("Couldn’t save to your account. Your marks are still on this device.");return false}
+  last=now;say("Saved to "+user.email);return true;
+}
+const local=update;
+update=()=>{local();if(user){clearTimeout(timer);timer=setTimeout(save,800)}};
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  if(!session)return;
+  $("auth").textContent="Sign out";
+  const {data,error}=await db.from("saves").select("data").eq("user_id",session.user.id).maybeSingle();
+  if(error){console.error(error);say("Signed in, but your saved marks couldn’t load. Refresh to retry.");return}
+  if(data)S={...fresh(),...data.data};
+  else if(owner()&&owner()!==session.user.id)S=fresh();
+  user=session.user;owner(user.id);
+  $("target").value=S.target??"";
+  say("Signed in as "+user.email);
+  draw();
+}
+$("auth").onclick=async()=>{
+  if($("auth").textContent!=="Sign out"){
+    const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+    if(error)say("Sign in failed: "+error.message);
+    return;
+  }
+  clearTimeout(timer);
+  if(!await save())return;
+  const {error}=await db.auth.signOut();
+  if(error){say("Sign out failed: "+error.message);return}
+  try{localStorage.removeItem("cgpa3");localStorage.removeItem("owner")}catch(e){}
+  location.reload();
+};
+start();
+})();
 </script>
 </body>
 </html>
