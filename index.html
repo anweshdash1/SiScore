@@ -7,6 +7,16 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#6341c9">
 <title>SiScore – CGPA Calculator</title>
+<meta name="description" content="Calculate your SGPA and CGPA. Silicon University B.Tech subjects and credits are already filled in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SiScore">
+<meta property="og:title" content="SiScore – CGPA Calculator">
+<meta property="og:description" content="Calculate your SGPA and CGPA. Silicon University B.Tech subjects and credits are already filled in.">
+<meta property="og:url" content="https://anweshdash1.github.io/SiScore/">
+<meta property="og:image" content="https://anweshdash1.github.io/SiScore/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzYzNDFjOSIvPjxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSI0NTYiIHJ4PSI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMTIiLz48dGV4dCB4PSIyNTYiIHk9IjM2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLCdTZWdvZSBVSScsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMTAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItOSIgZmlsbD0iI2ZmZiI+U2k8L3RleHQ+PC9zdmc+">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Sora:wght@400;700&display=swap">
 <style>
@@ -74,6 +84,13 @@ dialog::backdrop{background:rgb(34 27 70/.45)}
 .dd>div{position:absolute;z-index:5;left:0;right:0;top:calc(100% + .4rem);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.4rem;box-shadow:0 18px 40px rgb(73 49 143/.22)}
 .dd button{width:100%;border:0}
 .dd button[aria-selected="true"]{background:var(--soft)}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+h2 small{white-space:nowrap;align-self:center}
+h2 .dd{margin:0}
+h2 .dd summary{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem;font-size:.85rem;color:var(--acc);border:1px solid var(--acc);border-radius:999px;white-space:nowrap}
+h2 .dd summary::after{width:.4rem;height:.4rem;margin:0 0 .2rem}
+h2 .dd[open] summary::after{margin:.2rem 0 0}
+h2 .dd>div{left:0;right:auto;width:12rem;font-size:1rem}
 input[aria-invalid="true"]{border:2px solid #d92d20}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111214;--bg2:#111214;--card:#1a1c1f;--ink:#e8e9eb;--mut:#969aa2;--line:#2e3136;--acc:#9d85f2;--soft:#24262b;--on:#131118;--deep:#e8e9eb}
 :root[data-theme="dark"] .card{box-shadow:none;border:1px solid var(--line)}
@@ -139,14 +156,16 @@ body>*{display:none!important}body>#print{display:block!important}
 .ps th{font-size:.75rem;color:#5d5878;font-weight:600}
 .ps th:first-child,.ps td:first-child{text-align:left}
 }
-#tabs{position:fixed;z-index:7;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.5rem;padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
-#tabs button{flex:1;max-width:12rem;border:0}#tabs button[aria-current]{background:var(--soft);color:var(--acc)}
+#tabs{position:fixed;z-index:7;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.25rem;padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+#tabs button{flex:1 1 auto;max-width:12rem;border:0;padding:.65rem .25rem;white-space:nowrap;font-size:clamp(.8rem,3.8vw,1rem)}#tabs button[aria-current]{background:var(--soft);color:var(--acc)}
 #bar{bottom:calc(3.6rem + env(safe-area-inset-bottom,0px));padding-bottom:.6rem}body.prof #bar{display:none}
 footer{padding-bottom:8rem}
 .page{width:100%;max-width:34rem;margin:0 auto;padding:1.25rem .75rem}
 .page label{display:block;margin-top:.8rem;font-size:.85rem;color:var(--mut)}#pform button{width:100%;margin-top:1rem}
 @media(min-width:900px){footer{padding-bottom:5rem}}
 @media print{.page,#tabs{display:none!important}}
+.back{display:flex;justify-content:space-between;gap:.75rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.back small{display:block;color:var(--mut)}.back b{color:#d92d20;white-space:nowrap}
 .res{display:block;padding:.7rem 0;border-top:1px solid var(--line);color:var(--acc);font-weight:600}
 html.welcoming body>:not(#welcome){visibility:hidden}
 #welcome{position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:2rem;overflow:hidden auto;color:#24135c;background:#fff;color-scheme:light;font-family:Sora,"Segoe UI",system-ui,sans-serif}
@@ -193,7 +212,7 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 <div id="semwrap"><p>Semester</p><div class="seg" id="sems"></div></div>
 <section class="card" id="inputs"></section>
 </main>
-<div class="page" id="progress" hidden><section class="card"><h2>Progress</h2><p id="done"></p></section><section class="card" id="trend"><h2>SGPA by semester</h2><p class="lab" id="nochart">Add marks or SGPAs for two semesters to see the chart.</p><div id="chart"></div></section><section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section></div>
+<div class="page" id="progress" hidden><section class="card"><h2>Progress</h2><p id="done"></p></section><section class="card"><h2>Backlogs <small id="bcount"></small></h2><div id="backs"></div></section><section class="card" id="trend"><h2>SGPA by semester</h2><p class="lab" id="nochart">Add marks or SGPAs for two semesters to see the chart.</p><div id="chart"></div></section><section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section></div>
 <div class="page" id="resources" hidden><section class="card"><h2>Resources</h2><div id="files"></div></section></div>
 <div class="page" id="profile" hidden><section class="card"><h2>Profile</h2>
 <div id="pgate"><p>Sign in to save your name, theme, branch and other preferences.</p><button type="button" id="pin">Sign in with Google</button></div>
@@ -202,7 +221,7 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 <nav id="tabs" aria-label="Pages"><button type="button" id="t-home" aria-current="page">Home</button><button type="button" id="t-progress">Progress</button><button type="button" id="t-resources">Resources</button><button type="button" id="t-profile">Profile</button></nav>
 <dialog id="welcome" aria-labelledby="wh"><div class="wbox"><div class="wlogo" aria-hidden="true">Si</div><h2 id="wh">SiScore</h2><div class="wfield"><input id="wname" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autofocus><button type="button" id="go" aria-label="Continue" disabled>→</button></div></div></dialog>
 <div id="print"></div>
-<footer>Made with <span style="color:var(--acc)">♥&#xFE0E;</span> by <b>Anwesh Dash</b> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
+<footer>Made with <span style="color:var(--acc)">♥&#xFE0E;</span> by <b>Anwesh Dash</b> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="contact.html" style="color:inherit">Contact</a></footer>
 <dialog id="ask" class="card"><p>Reset everything? All your entered marks and SGPAs will be cleared.</p><div class="acts"><button id="no" autofocus>Cancel</button><button id="yes">Reset</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i);
@@ -218,10 +237,12 @@ const TRACKS={
 "Minor: Business Analytics":"Fundamentals of Business Analytics,Data Analytics with Python,Business Statistics & Predictive Modelling,Business Intelligence & Visualization,Business Analytics using Power of AI"};
 const blank=()=>Array.from({length:5},()=>["","",""]);
 const fresh=()=>({waive:{},br:"cse",view:"cg",src:"marks",sem:1,track:"",ps:"0",pick:{},marks:{},sgpa:{},mode:"si",std:{sg:blank(),sems:[blank()],direct:[["",""],["",""]]}});
-let S=fresh();
+let S=fresh(),snap=null; // snap: content at last local save
 try{const v=JSON.parse(localStorage.getItem("cgpa3"));if(v&&v.marks&&v.pick)S={...fresh(),...v}}catch(e){}
 const F=(name,c)=>({k:name,name,c});
-const P=(id,c,flip,select,lab)=>{const i=+(S.pick[id]??({me:1,um:1,wk:1})[id]??0)^(flip?1:0);const show=!lab&&(select||S.view==="sg");return{flip:flip?1:0,k:id+(lab?" lab":""),name:PAIR[id][i]+(lab?" Lab":""),c,id:show?id:null,opts:show?PAIR[id]:null}};
+const cycle=()=>S.cycle??(+S.pick.ch===1?"ph":"ch");
+// Sem 1 and 2 pairs follow the chosen cycle; only Management/Biology is picked by subject.
+const P=(id,c,flip,select,lab)=>{const own=id==="mg";const i=+((own?S.pick[id]:cycle()==="ph")??0)^(!own&&({me:1,um:1,wk:1})[id]?1:0)^(flip?1:0);const show=own&&!lab&&(select||S.view==="sg");return{flip:flip?1:0,k:id+(lab?" lab":""),name:PAIR[id][i]+(lab?" Lab":""),c,id:show?id:null,opts:show?PAIR[id]:null}};
 const C=(k,c,opts,def=0)=>{const id=brp()+k;return{k,c,id,opts,name:opts[+(S.pick[id]??def)]||opts[0],label:k}};
 const SE="Power Electronic Devices,Renewable Energy Systems,Basics of Power Systems,Smart Power Systems,Intelligent Transportation & E-Mobility";
 const IT="Operating Systems,Computer Organization & Architecture,Algorithm Design & Analysis,Relational Database Systems,Internet Technology & Applications";
@@ -330,7 +351,24 @@ function series(){
     :ALL.map(n=>direct?sg(num(S.sgpa[pre(n)+n])):total(semPairs(n)).g);
   return l.map((g,i)=>[i+1,g]).filter(x=>x[1]!==null);
 }
+// Every entered subject with a U grade. Waived courses are skipped.
+function backlogs(){
+  const out=[],add=(name,where,m)=>{if(grade(num(m))?.[2]==="U")out.push([name,where,m])};
+  if(S.mode==="std")S.std.sems.forEach((l,i)=>l.forEach(([n,m,c],j)=>{if(num(c)>0)add(n||"Subject "+(j+1),"Semester "+(i+1),m)}));
+  else ALL.forEach(n=>sem(n).forEach(s=>{if(s.k!==waived(n)?.k&&s.c>0)add(s.name,"Semester "+n,S.marks[pre(n)+n+":"+s.k])}));
+  return out;
+}
+function drawBacklogs(){
+  const l=backlogs(),box=$("backs");box.textContent="";
+  $("bcount").textContent=l.length||"";
+  if(!l.length)el("p",{className:"lab",textContent:"No backlogs in the marks you’ve entered."},box);
+  l.forEach(([name,where,m])=>{
+    const row=el("div",{className:"back"},box),t=el("span",{textContent:name},row);
+    el("small",{textContent:where},t);el("b",{textContent:m+" · U"},row);
+  });
+}
 function extrasUI(r){
+  drawBacklogs();
   const none=r.g===null,cg=S.view!=="sg";
   $("out").classList.toggle("empty",none);if(none)$("out").textContent="–.––";
   $("cue").hidden=!none;$("copy").disabled=$("pdf").disabled=none;
@@ -364,6 +402,9 @@ function update(){
   document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=e.dataset.v?"V":g?g[2]:"–"});
   document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("aria-invalid",!i.validity.valid));
   extrasUI(r);
+  const {updatedAt,...rest}=S,content=JSON.stringify(rest);
+  if(snap!==null&&content!==snap)S.updatedAt=Date.now();
+  snap=content;
   try{localStorage.setItem("cgpa3",JSON.stringify(S))}catch(e){}
 }
 function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
@@ -375,10 +416,30 @@ function select(parent,opts,value,label,fn){
 function input(parent,store,key,label,max){
   const i=el("input",{type:"number",min:0,max,step:"any",inputMode:"decimal",placeholder:label,value:store[key]??""},parent);
   i.setAttribute("aria-label",label);i.oninput=()=>{store[key]=i.value;update()};
+  if(max===100)marksOnly(i,store,key);
+}
+// Marks accept whole numbers from 0 to 100. Any other keystroke or paste is undone.
+function marksOnly(i,store,key){
+  i.type="text";i.inputMode="numeric";i.autocomplete="off";
+  i.oninput=()=>{
+    if(!/^(100|\d{1,2})?$/.test(i.value)){i.value=store[key]??"";return}
+    store[key]=i.value;update();
+  };
 }
 function choices(id,key,opts){
   $(id).textContent="";
   opts.forEach(([v,t])=>el("button",{textContent:t,onclick:()=>{S[key]=v;draw()}},$(id)).setAttribute("aria-pressed",S[key]===v));
+}
+// Menu beside the semester 1 and 2 headings to pick the cycle. Sem 2 is always the opposite of sem 1.
+function cycleMenu(h){
+  const d=el("details",{className:"dd"},h),sum=el("summary",{},d),menu=el("div",{},d);
+  menu.setAttribute("role","listbox");
+  const second=S.sem===2,flip=v=>v==="ch"?"ph":"ch",shown=second?flip(S.cycle):S.cycle;
+  sum.textContent=shown==="ch"?"Chemistry cycle":"Physics cycle";
+  [["ch","Chemistry cycle"],["ph","Physics cycle"]].forEach(([v,t])=>{
+    const b=el("button",{type:"button",textContent:t,onclick:()=>{S.cycle=second?flip(v):v;draw();$("inputs").querySelector("summary").focus()}},menu);
+    b.setAttribute("role","option");b.setAttribute("aria-selected",shown===v);
+  });
 }
 function gradeBox(row,get){el("span",{className:"g"},row).get=get}
 function btn(parent,text,cls,fn){return el("button",{textContent:text,className:cls,onclick:()=>{fn();draw()}},parent)}
@@ -501,7 +562,7 @@ function draw(){
     select(field("Honours / Minor"),[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
     select(field("Practice School"),[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
   }
-  choices("sems","sem",ALL.map(n=>[n,n]));
+  S.cycle=cycle();choices("sems","sem",ALL.map(n=>[n,n]));
   $("semwrap").hidden=std||direct;
   const box=$("inputs");box.textContent="";
   if(std)drawStd(box,sg,direct);
@@ -512,12 +573,13 @@ function draw(){
       el("div",{textContent:`Semester ${n} (${graded(n)} graded credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
     });
   }else{
-    el("h2",{textContent:"Semester "+S.sem},box).append(badge(()=>total(semPairs(S.sem)).g));
+    const h=el("h2",{},box),ttl=el("span",{className:"ttl",textContent:"Semester "+S.sem},h);
+    if(S.sem<3)cycleMenu(ttl);
+    h.append(badge(()=>total(semPairs(S.sem)).g));
     const list=sem(S.sem);
     if(list.some(canWaive)){
-    el("p",{className:"lab",textContent:"Waived course (V grade)"},box);
+    el("p",{className:"lab",textContent:"Waived course (if any)"},box);
     select(box,[["","None"],...list.filter(canWaive).map(s=>[s.k,s.name])],waived(S.sem)?.k??"","Waived course",k=>S.waive[pre(S.sem)+S.sem]=k);
-    el("p",{className:"lab",textContent:"Max 1 theory course, not Honours/Minor. Needs 60+ in the waiver exam."+(S.sem>2?" Eligibility: CGPA 8.50+ and no backlog up to last year.":"")},box);
     }
     [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
       if(!subs.length)return;
@@ -539,7 +601,7 @@ document.addEventListener("keydown",e=>{
 });
 $("reset").onclick=()=>$("ask").showModal();
 $("no").onclick=()=>$("ask").close();
-$("yes").onclick=()=>{const {mode,br,name,theme,track,ps}=S;S={...fresh(),mode,br,name,theme,track,ps};$("ask").close();$("target").value="";draw()};
+$("yes").onclick=()=>{const {mode,br,name,theme,track,ps,cycle:cy}=S;S={...fresh(),mode,br,name,theme,track,ps,cycle:cy};$("ask").close();$("target").value="";draw()};
 $("copy").onclick=async()=>{
   const text=`${$("label").textContent}: ${$("out").textContent} (${$("pct").textContent})`;
   let ok=true;
@@ -624,7 +686,8 @@ if(!seen||!S.name){document.documentElement.classList.add("welcoming");$("wname"
 <script>
 (()=>{
 if(!window.supabase){$("account").hidden=true;return}
-const db=window.supabase.createClient("https://ienvacjlytqmojpyjaxp.supabase.co","sb_publishable_Qqte0u6GC5o5QY8QOK56Zw_i511iWkY");
+const db=window.supabase.createClient("https://ienvacjlytqmojpyjaxp.supabase.co","sb_publishable_Qqte0u6GC5o5QY8QOK56Zw_i511iWkY",
+  {global:{fetch:(u,o)=>fetch(u,{...o,keepalive:o?.method==="POST"})}});
 let user=null,timer,last="";
 const say=t=>$("sync").textContent=$("psync").textContent=t;
 const owner=v=>{try{if(v===undefined)return localStorage.getItem("owner");localStorage.setItem("owner",v)}catch(e){}};
@@ -644,13 +707,23 @@ async function start(){
   $("auth").textContent="Sign out";
   const {data,error}=await db.from("saves").select("data").eq("user_id",session.user.id).maybeSingle();
   if(error){console.error(error);say("Signed in, but your saved marks couldn’t load. Refresh to retry.");return}
-  if(data)S={...fresh(),...data.data,name:data.data.name||(!owner()||owner()===session.user.id?S.name:"")};
-  else if(owner()&&owner()!==session.user.id)S=fresh();
+  const same=owner()===session.user.id;
+  // Keep this device's copy only if it belongs to this account and is newer.
+  const keepLocal=data&&same&&(S.updatedAt||0)>(data.data.updatedAt||0);
+  if(data&&!keepLocal){
+    S={...fresh(),...data.data,name:data.data.name||(!owner()||same?S.name:"")};
+    snap=null; // loading is not an edit
+  }else if(!data&&owner()&&!same){S=fresh();snap=null}
   user=session.user;account=user;owner(user.id);
   $("target").value=S.target??"";
   say("Signed in as "+user.email);
   draw();
+  if(data&&!keepLocal)last=JSON.stringify(S);
+  else{clearTimeout(timer);await save()}
 }
+function flush(){if(user){clearTimeout(timer);save()}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+addEventListener("pagehide",flush);
 $("auth").onclick=async()=>{
   if($("auth").textContent!=="Sign out"){
     const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
