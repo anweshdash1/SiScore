@@ -89,6 +89,7 @@ input[aria-invalid="true"]{border:2px solid #d92d20}
 .by b{font:700 1.15rem "Dancing Script","Segoe Script",cursive;color:var(--acc)}
 footer b{color:var(--acc)}
 .by{white-space:nowrap}.brand{gap:.55rem}#theme{padding:.35rem .6rem}.logo{width:3.4rem;height:3.4rem;flex:none}
+.lab{margin:.3rem 0;font-size:.8rem;color:var(--mut)}
 </style>
 <script>
 (()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}
@@ -119,7 +120,7 @@ const TRACKS={
 "Minor: Business Management":"Digital Marketing & SMO,Human Resource Information Systems,E-Commerce & Supply Chain Management,Financial Management,Business Strategy",
 "Minor: Business Analytics":"Fundamentals of Business Analytics,Data Analytics with Python,Business Statistics & Predictive Modelling,Business Intelligence & Visualization,Business Analytics using Power of AI"};
 const blank=()=>Array.from({length:5},()=>["","",""]);
-const fresh=()=>({br:"cse",view:"cg",src:"marks",sem:1,track:"",ps:"0",pick:{},marks:{},sgpa:{},mode:"si",std:{sg:blank(),sems:[blank()],direct:[["",""],["",""]]}});
+const fresh=()=>({waive:{},br:"cse",view:"cg",src:"marks",sem:1,track:"",ps:"0",pick:{},marks:{},sgpa:{},mode:"si",std:{sg:blank(),sems:[blank()],direct:[["",""],["",""]]}});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem("cgpa3"));if(v&&v.marks&&v.pick)S={...fresh(),...v}}catch(e){}
 const F=(name,c)=>({k:name,name,c});
@@ -196,7 +197,11 @@ const num=v=>v===undefined||v===""?NaN:Number(v);
 const GRADES=[[90,10,"O"],[80,9,"E"],[70,8,"A"],[60,7,"B"],[50,6,"C"],[40,5,"D"],[0,0,"U"]];
 const grade=m=>m>=0&&m<=100?GRADES.find(g=>m>=g[0]):null;
 function total(pairs){let c=0,t=0;for(const [cr,p] of pairs)if(p>=0&&p<=10){c+=cr;t+=cr*p}return{c,t,g:c?t/c:null}}
-const semPairs=n=>sem(n).map(s=>{const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
+// Course waiver: at most one theory course per semester, never Honours/Minor. V earns credit but no grade points.
+const canWaive=s=>!PRAC.test(s.name)&&!s.k.startsWith("Honours");
+const waived=n=>sem(n).find(s=>s.k===S.waive[pre(n)+n]&&canWaive(s));
+const graded=n=>credits(n)-(waived(n)?.c??0);
+const semPairs=n=>sem(n).map(s=>{if(s.k===waived(n)?.k)return[s.c,NaN];const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
 const credits=n=>sem(n).reduce((a,s)=>a+s.c,0);
 const fix=g=>g===null?"–":g.toFixed(2);
 const ALL=[1,2,3,4,5,6,7,8];
@@ -207,12 +212,13 @@ function update(){
   const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
   let r;
   if(std)r=total(sg?stdPairs(S.std.sg):direct?S.std.direct.map(([c,g])=>[num(c)>0?num(c):0,num(c)>0?num(g):NaN]):S.std.sems.flatMap(stdPairs));
-  else r=total(sg?semPairs(S.sem):direct?ALL.map(n=>[credits(n),num(S.sgpa[pre(n)+n])]):ALL.flatMap(semPairs));
+  else r=total(sg?semPairs(S.sem):direct?ALL.map(n=>[graded(n),num(S.sgpa[pre(n)+n])]):ALL.flatMap(semPairs));
   $("label").textContent=sg?(std?"Your SGPA":"SGPA, semester "+S.sem):"Your CGPA";
   $("out").textContent=fix(r.g);
   $("pct").textContent=r.g===null?"–":Math.max(0,(r.g-.5)*10).toFixed(2)+"%";
-  $("info").textContent=sg&&!std?r.c+" / "+credits(S.sem):r.c;
-  document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=g?g[2]:"–"});
+  const v=std?0:(sg?[S.sem]:ALL).reduce((a,n)=>a+(waived(n)?.c??0),0);
+  $("info").textContent=(sg&&!std?r.c+" / "+graded(S.sem):r.c)+(v?" + "+v+" V":"");
+  document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=e.dataset.v?"V":g?g[2]:"–"});
   document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("aria-invalid",!i.validity.valid));
   try{localStorage.setItem("cgpa3",JSON.stringify(S))}catch(e){}
 }
@@ -267,6 +273,10 @@ function subject(box,s){
   }else el("div",{textContent:s.name},name);
   el("small",{textContent:s.c+(s.c===1?" credit":" credits")},name);
   const key=pre(S.sem)+S.sem+":"+s.k;
+  if(waived(S.sem)?.k===s.k){
+    el("input",{disabled:true,placeholder:"Waived"},row).setAttribute("aria-label",s.name+" waived");
+    gradeBox(row,()=>"");row.lastChild.dataset.v=1;return;
+  }
   input(row,S.marks,key,"Marks",100);gradeBox(row,()=>S.marks[key]);
 }
 function dropdown(cur,panel,key,list){
@@ -300,11 +310,14 @@ function draw(){
     el("h2",{textContent:"Enter each semester’s SGPA"},box);
     ALL.forEach(n=>{
       const row=el("div",{className:"sub"},box);
-      el("div",{textContent:`Semester ${n} (${credits(n)} credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
+      el("div",{textContent:`Semester ${n} (${graded(n)} graded credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
     });
   }else{
     el("h2",{textContent:"Semester "+S.sem},box);
     const list=sem(S.sem);
+    el("p",{className:"lab",textContent:"Waived course (V grade)"},box);
+    select(box,[["","None"],...list.filter(canWaive).map(s=>[s.k,s.name])],waived(S.sem)?.k??"","Waived course",k=>S.waive[pre(S.sem)+S.sem]=k);
+    el("p",{className:"lab",textContent:"Max 1 theory course, not Honours/Minor. Needs 60+ in the waiver exam."+(S.sem>2?" Eligibility: CGPA 8.50+ and no backlog up to last year.":"")},box);
     [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
       if(!subs.length)return;
       el("h3",{textContent:title},box);subs.forEach(s=>subject(box,s));
