@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#6341c9">
 <title>SiScore – CGPA Calculator</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzYzNDFjOSIvPjxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSI0NTYiIHJ4PSI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMTIiLz48dGV4dCB4PSIyNTYiIHk9IjM2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLCdTZWdvZSBVSScsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMTAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItOSIgZmlsbD0iI2ZmZiI+U2k8L3RleHQ+PC9zdmc+">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Sora:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#edeafa;--bg2:#f9f8fd;--card:#fff;--ink:#221b46;--mut:#5d5878;--line:#dcd8ea;--acc:#6341c9;--soft:#eee9ff;--on:#fff;--deep:#49318f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);background:var(--bg)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -46,7 +49,7 @@ select{font:inherit;width:100%;color:var(--ink);background:var(--card);border:1p
 .opt{flex:1 1 12rem;min-width:0;position:relative;border-bottom:2px solid var(--line);padding:0 .2rem}
 .opt:focus-within{border-color:var(--acc)}
 .opt span{display:block;font-size:.8rem;color:var(--mut)}
-.opt select{appearance:none;border:0;border-radius:0;background:none;padding:.25rem 1.4rem .45rem 0;font-weight:600;cursor:pointer;text-overflow:ellipsis}
+.opt select{-webkit-appearance:none;appearance:none;border:0;border-radius:0;background:none;padding:.25rem 1.4rem .45rem 0;font-weight:600;cursor:pointer;text-overflow:ellipsis}
 .opt select option{background:var(--card)}
 .opt::after{content:"";position:absolute;right:.45rem;bottom:.85rem;width:.45rem;height:.45rem;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 #semwrap{margin-bottom:1rem}#semwrap p{margin:0 0 .3rem;color:var(--mut)}
@@ -70,7 +73,7 @@ dialog::backdrop{background:rgb(34 27 70/.45)}
 .dd b,.dd small{display:block;line-height:1.3}.dd small{color:var(--mut);font-weight:400}
 .dd>div{position:absolute;z-index:5;left:0;right:0;top:calc(100% + .4rem);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.4rem;box-shadow:0 18px 40px rgb(73 49 143/.22)}
 .dd button{width:100%;border:0}
-.dd button[aria-pressed="true"]{background:var(--soft)}
+.dd button[aria-selected="true"]{background:var(--soft)}
 input[aria-invalid="true"]{border:2px solid #d92d20}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111214;--bg2:#111214;--card:#1a1c1f;--ink:#e8e9eb;--mut:#969aa2;--line:#2e3136;--acc:#9d85f2;--soft:#24262b;--on:#131118;--deep:#e8e9eb}
 :root[data-theme="dark"] .card{box-shadow:none;border:1px solid var(--line)}
@@ -82,7 +85,7 @@ input[aria-invalid="true"]{border:2px solid #d92d20}
 :root[data-theme="dark"] .seg button,:root[data-theme="dark"] h2 small,:root[data-theme="dark"] h3,:root[data-theme="dark"] .add{color:var(--mut)}
 :root[data-theme="dark"] .seg button[aria-pressed="true"]{color:var(--on)}
 :root[data-theme="dark"] .dd>div{box-shadow:0 18px 40px #0009}
-:root[data-theme="dark"] .dd button[aria-pressed="true"]{background:var(--soft)}
+:root[data-theme="dark"] .dd button[aria-selected="true"]{background:var(--soft)}
 #theme{margin-left:auto;display:flex;align-items:center;gap:.4rem;font-size:.9rem;letter-spacing:0;border-radius:999px;padding:.4rem .8rem}
 #theme svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .by{display:block;font-size:.85rem;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--mut)}
@@ -94,6 +97,63 @@ footer b{color:var(--acc)}
 #hm,#need{font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:.6rem .8rem;margin:.75rem 0 0}
 #hm:empty{display:none}
 #account{margin-bottom:.75rem}#auth{width:100%;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--card);color:var(--ink)}
+select:not(.opt select){-webkit-appearance:none;appearance:none;padding-right:2rem;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a6fe0' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center/.7rem}
+#hm,#need{border:0;background:var(--soft)}
+output.empty{font-size:2.8rem;color:var(--mut);font-weight:600}
+.tiles b{font-size:1.15rem}.tiles small{display:block;font-size:.72rem;color:var(--mut)}
+#copy:disabled,#pdf:disabled{opacity:.45;cursor:not-allowed}
+.acts{flex-wrap:wrap}#reset{flex:0 0 auto;background:none;border-color:transparent;color:var(--mut)}#reset:hover{color:#d92d20;border-color:#d92d20}
+.sub small.err,small.err{display:block;grid-column:1/-1;color:#d92d20;font-size:.8rem}
+.sub.waived{background:var(--soft);border-radius:12px;padding-inline:.5rem}
+#sems button.done::after{content:"";display:block;width:5px;height:5px;margin:auto;border-radius:50%;background:currentColor}
+#chart{display:flex;align-items:flex-end;gap:.4rem;height:9rem}
+#chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.7rem;color:var(--mut)}
+#chart i{width:100%;background:var(--acc);border-radius:6px 6px 0 0}
+#bar{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);text-align:center;font-weight:700}
+footer{padding-bottom:4rem}#print{display:none}
+@media(min-width:900px){
+main{max-width:62rem;display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:auto auto 1fr;column-gap:1rem;align-content:start}
+main>*{grid-column:1}
+#side{grid-column:2;grid-row:1/span 3;position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto}
+#bar{display:none}footer{padding-bottom:1.25rem}}
+@media print{:root,:root[data-theme="dark"]{background:#fff;color-scheme:light}body{display:block;background:#fff;color:#000;min-height:0}body>*{display:none!important}body>#print{display:block!important}#print td,#print th{text-align:left;padding:.3rem 2rem .3rem 0;border-bottom:1px solid #ccc}}
+#tabs{position:fixed;z-index:7;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.5rem;padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+#tabs button{flex:1;max-width:12rem;border:0}#tabs button[aria-current]{background:var(--soft);color:var(--acc)}
+#bar{bottom:calc(3.6rem + env(safe-area-inset-bottom,0px));padding-bottom:.6rem}body.prof #bar{display:none}
+footer{padding-bottom:8rem}
+.page{width:100%;max-width:34rem;margin:0 auto;padding:1.25rem .75rem}
+.page label{display:block;margin-top:.8rem;font-size:.85rem;color:var(--mut)}#pform button{width:100%;margin-top:1rem}
+@media(min-width:900px){footer{padding-bottom:5rem}}
+@media print{.page,#tabs{display:none!important}}
+.res{display:block;padding:.7rem 0;border-top:1px solid var(--line);color:var(--acc);font-weight:600}
+html.welcoming body>:not(#welcome){visibility:hidden}
+#welcome{position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:2rem;overflow:hidden auto;color:#24135c;background:#fff;color-scheme:light;font-family:Sora,"Segoe UI",system-ui,sans-serif}
+#welcome[open]{display:grid;place-items:center}
+#welcome.leave{opacity:0;transform:scale(1.04);transition:opacity .5s,transform .5s}
+#welcome::before,#welcome::after{content:"";position:fixed;width:34rem;height:34rem;border-radius:50%;background:radial-gradient(circle,#c3adff,transparent 68%);pointer-events:none;animation:glow 9s ease-in-out infinite alternate}
+#welcome::before{left:-13rem;top:-13rem}
+#welcome::after{right:-13rem;bottom:-13rem;animation-delay:-9s}
+.wbox{position:relative;z-index:1;width:min(22rem,100%);text-align:center}
+.wbox>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.wlogo{display:grid;place-content:center;width:5.5rem;height:5.5rem;margin:auto;border-radius:26px;background:#6b3fe0;color:#fff;font-size:2.4rem;font-weight:700;box-shadow:0 16px 36px #6b3fe055}
+.wbox>.wlogo{animation:rise .8s both,bob 5s .8s ease-in-out infinite}
+#wh{display:block;font-size:2.4rem;letter-spacing:-.04em;color:#4a22b8;margin:1rem 0 2rem;animation-delay:.12s}
+.wfield{display:flex;gap:.5rem;padding:.4rem;border:1px solid #cbbcf5;border-radius:999px;background:#fff;box-shadow:0 14px 36px #6b3fe02e;animation-delay:.24s}
+.wfield:focus-within{border-color:#6b3fe0;box-shadow:0 14px 40px #6b3fe055}
+#welcome input{flex:1;border:0;background:none;color:#24135c;padding:0 1rem;outline:0}
+#go{flex:none;width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:#6b3fe0;color:#fff;font-size:1.35rem;transition:transform .2s,opacity .2s}
+#go:disabled{opacity:.35;cursor:not-allowed}
+#go:not(:disabled):hover{transform:translateX(3px)}
+#go:focus-visible{outline-color:#4a22b8}
+@keyframes glow{to{transform:translate(3rem,2rem) scale(1.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){#welcome,#welcome *,#welcome::before,#welcome::after{animation:none!important;transition:none}}
+.pen{border:0;background:none;color:var(--mut);padding:.3rem;margin-left:.3rem;vertical-align:middle;line-height:0;border-radius:8px}
+.pen svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+h1 input{font-size:1.4rem;font-weight:700;padding:.3rem .6rem}
+#ibtn{width:100%;background:var(--soft);color:var(--acc);border:0;margin-bottom:.5rem}
+#ihelp:empty{display:none}
 </style>
 <script>
 (()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}
@@ -102,14 +162,24 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 </head>
 <body>
 <main>
-<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Calculate your score</h1><div id="account"><button type="button" id="auth">Sign in with Google</button><p class="lab" id="sync" role="status">Optional: sign in to sync your marks across devices.</p></div><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
-<section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output>
-<div class="tiles"><div><b id="pct">–</b>Percentage</div><div><b id="info">0</b>Credits counted</div></div>
-<div class="acts"><button id="copy">Copy result</button><button id="reset">Reset</button></div><p class="lab" id="hm"></p></section>
-<section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section>
+<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Hi there</h1><div id="install"><button type="button" id="ibtn">Install app</button><p class="lab" id="ihelp" role="status"></p></div><div id="account"><button type="button" id="auth">Sign in with Google</button><p class="lab" id="sync" role="status">Optional: sign in to sync your marks across devices.</p></div><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
+<div id="side"><section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output><p class="lab" id="cue">Enter marks or SGPAs to calculate</p>
+<div class="tiles"><div><b id="pct">–</b>Percentage<small>(CGPA − 0.5) × 10</small></div><div><b id="info">0</b>Credits counted</div></div>
+<div class="acts"><button id="copy">Copy result</button><button id="pdf">Save as PDF</button><button id="reset">Reset</button></div><p class="lab" id="hm"></p></section>
+
+</div>
 <div id="semwrap"><p>Semester</p><div class="seg" id="sems"></div></div>
 <section class="card" id="inputs"></section>
 </main>
+<div class="page" id="progress" hidden><section class="card"><h2>Progress</h2><p id="done"></p></section><section class="card" id="trend"><h2>SGPA by semester</h2><p class="lab" id="nochart">Add marks or SGPAs for two semesters to see the chart.</p><div id="chart"></div></section><section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section></div>
+<div class="page" id="resources" hidden><section class="card"><h2>Resources</h2><div id="files"></div></section></div>
+<div class="page" id="profile" hidden><section class="card"><h2>Profile</h2>
+<div id="pgate"><p>Sign in to save your name, theme, branch and other preferences.</p><button type="button" id="pin">Sign in with Google</button></div>
+<div id="pform" hidden></div><p class="lab" id="psync" role="status"></p></section></div>
+<div id="bar" hidden></div>
+<nav id="tabs" aria-label="Pages"><button type="button" id="t-home" aria-current="page">Home</button><button type="button" id="t-progress">Progress</button><button type="button" id="t-resources">Resources</button><button type="button" id="t-profile">Profile</button></nav>
+<dialog id="welcome" aria-labelledby="wh"><div class="wbox"><div class="wlogo" aria-hidden="true">Si</div><h2 id="wh">SiScore</h2><div class="wfield"><input id="wname" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autofocus><button type="button" id="go" aria-label="Continue" disabled>→</button></div></div></dialog>
+<div id="print"></div>
 <footer>Made with <span style="color:var(--acc)">♥&#xFE0E;</span> by <b>Anwesh Dash</b> · <a href="privacy.html" style="color:inherit">Privacy</a></footer>
 <dialog id="ask" class="card"><p>Reset everything? All your entered marks and SGPAs will be cleared.</p><div class="acts"><button id="no" autofocus>Cancel</button><button id="yes">Reset</button></div></dialog>
 <script>
@@ -215,8 +285,9 @@ const hmPairs=n=>sem(n).filter(isHM).map(s=>{const g=grade(num(S.marks[pre(n)+n+
 function extras(std,sg,r){
   const h=std?{g:null}:total((sg?[S.sem]:ALL).flatMap(hmPairs));
   $("hm").textContent=h.g===null?"":"Honours/Minor GPA (not in CGPA): "+fix(h.g);
-  $("goal").hidden=std||sg;
-  if(std||sg)return;
+  $("goal").hidden=std;
+  if(std)return;
+  if(sg)r=total(S.src==="direct"?ALL.map(n=>[graded(n),num(S.sgpa[pre(n)+n])]):ALL.flatMap(semPairs));
   const t=num(S.target),all=ALL.reduce((a,n)=>a+graded(n),0),left=all-r.c,pts=r.g===null?0:r.g*r.c,up=x=>(Math.ceil(x*100-1e-7)/100).toFixed(2);
   let msg="Enter a target to see what you need.";
   if(t>0&&t<=10){
@@ -231,6 +302,32 @@ function extras(std,sg,r){
 S.view="cg";
 const PRAC=/ Lab$|^Skill Lab|Internship|^Communicative|^Corporate|^Workbench|^Engineering Graphics|^Soft Skills|Research Writing|^Practice School|^Presentation|^Project II$|^Entrepreneurship & Innovation|^Yoga$|^NSS$|^NCC$|^PES$|^CPA$/;
 const stdPairs=l=>l.map(([,m,c])=>{const g=grade(num(m)),cr=num(c);return[cr>0?cr:0,g&&cr>0?g[1]:NaN]});
+function series(){
+  const std=S.mode==="std",direct=S.src==="direct"&&S.view!=="sg",sg=v=>v>=0&&v<=10?v:null;
+  const l=std?(direct?S.std.direct.map(([c,g])=>num(c)>0?sg(num(g)):null):S.std.sems.map(x=>total(stdPairs(x)).g))
+    :ALL.map(n=>direct?sg(num(S.sgpa[pre(n)+n])):total(semPairs(n)).g);
+  return l.map((g,i)=>[i+1,g]).filter(x=>x[1]!==null);
+}
+function extrasUI(r){
+  const none=r.g===null,cg=S.view!=="sg";
+  $("out").classList.toggle("empty",none);if(none)$("out").textContent="–.––";
+  $("cue").hidden=!none;$("copy").disabled=$("pdf").disabled=none;
+  $("pct").nextElementSibling.textContent=cg?"(CGPA − 0.5) × 10":"(SGPA − 0.5) × 10";
+  $("bar").textContent=(cg?"CGPA ":"SGPA ")+fix(r.g);$("bar").hidden=none;
+  const std=S.mode==="std",direct=S.src==="direct";
+  const all=std?total(direct?S.std.direct.map(([c,g])=>[num(c)>0?num(c):0,num(c)>0?num(g):NaN]):S.std.sems.flatMap(stdPairs))
+    :total(direct?ALL.map(n=>[graded(n),num(S.sgpa[pre(n)+n])]):ALL.flatMap(semPairs));
+  $("done").textContent="CGPA "+fix(all.g)+". Credits entered: "+all.c+(std?"":" of "+ALL.reduce((a,n)=>a+graded(n),0));
+  const l=series();$("nochart").hidden=l.length>1;$("chart").hidden=l.length<2;$("chart").textContent="";
+  l.forEach(([n,g])=>{const c=el("div",{},$("chart"));el("span",{textContent:g.toFixed(2)},c);el("i",{},c).style.height=g*7+"%";el("span",{textContent:"S"+n},c)});
+  document.querySelectorAll("#sems button").forEach((b,i)=>{const d=total(semPairs(i+1)).c>0;b.classList.toggle("done",d);b.setAttribute("aria-label","Semester "+(i+1)+(d?", has marks":""))});
+  document.querySelectorAll("[data-sg]").forEach(e=>{const g=e.get();e.textContent=g===null?"":"SGPA "+g.toFixed(2)});
+  document.querySelectorAll("input[type=number]").forEach(i=>{
+    if(i.validity.valid){i.err?.remove();i.err=null;return}
+    i.err??=el("small",{className:"err"},i.parentNode);
+    i.err.textContent=i.max?"Enter "+i.min+"–"+i.max:"Enter 0 or more";
+  });
+}
 function update(){
   const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
   let r;
@@ -244,6 +341,7 @@ function update(){
   extras(std,sg,r);
   document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=e.dataset.v?"V":g?g[2]:"–"});
   document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("aria-invalid",!i.validity.valid));
+  extrasUI(r);
   try{localStorage.setItem("cgpa3",JSON.stringify(S))}catch(e){}
 }
 function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
@@ -263,8 +361,9 @@ function choices(id,key,opts){
 function gradeBox(row,get){el("span",{className:"g"},row).get=get}
 function btn(parent,text,cls,fn){return el("button",{textContent:text,className:cls,onclick:()=>{fn();draw()}},parent)}
 function cross(row,list,i){btn(row,"✕","x",()=>list.splice(i,1)).setAttribute("aria-label","Remove row")}
+function badge(get){const b=document.createElement("small");b.dataset.sg=1;b.get=get;return b}
 function stdTable(box,title,list){
-  el("h2",{textContent:title},box);
+  el("h2",{textContent:title},box).append(badge(()=>total(stdPairs(list)).g));
   el("h3",{textContent:"Subject, marks, credits"},box);
   list.forEach((s,i)=>{
     const row=el("div",{className:"sub std"},box);
@@ -298,6 +397,7 @@ function subject(box,s){
   el("small",{textContent:s.c+(s.c===1?" credit":" credits")},name);
   const key=pre(S.sem)+S.sem+":"+s.k;
   if(waived(S.sem)?.k===s.k){
+    row.classList.add("waived");
     el("input",{disabled:true,placeholder:"Waived"},row).setAttribute("aria-label",s.name+" waived");
     gradeBox(row,()=>"");row.lastChild.dataset.v=1;return;
   }
@@ -306,9 +406,56 @@ function subject(box,s){
 function dropdown(cur,panel,key,list){
   const item=(parent,[,icon,title,note])=>{el("i",{textContent:icon},parent);const t=el("span",{},parent);el("b",{textContent:title},t);el("small",{textContent:note},t)};
   $(cur).textContent="";item($(cur),list.find(o=>o[0]===S[key]));
-  $(panel).textContent="";
-  list.forEach(o=>{const b=el("button",{onclick:()=>{S[key]=o[0];$(cur).parentNode.open=false;draw()}},$(panel));item(b,o);b.setAttribute("aria-pressed",S[key]===o[0])});
+  $(panel).textContent="";$(panel).setAttribute("role","listbox");
+  list.forEach(o=>{const b=el("button",{onclick:()=>{S[key]=o[0];$(cur).parentNode.open=false;draw();$(cur).focus()}},$(panel));item(b,o);b.setAttribute("role","option");b.setAttribute("aria-selected",S[key]===o[0])});
 }
+let account=null;
+function drawProfile(){
+  greet();
+  $("pgate").hidden=!!account;$("pform").hidden=!account;
+  const f=$("pform");f.textContent="";
+  if(!account)return;
+  if(S.theme&&S.theme!==root.dataset.theme)setTheme(S.theme);
+  el("p",{textContent:account.email},f);
+  const field=t=>el("label",{textContent:t},f);
+  const name=el("input",{value:S.name??"",maxLength:40,placeholder:account.user_metadata?.full_name??"Your name"},field("Name"));
+  name.oninput=()=>{S.name=name.value.trim();update();greet()};
+  const pick=(t,opts,v,fn)=>select(field(t),opts,v,t,fn);
+  pick("Theme",[["light","Light"],["dark","Dark"]],root.dataset.theme,v=>{S.theme=v;setTheme(v)});
+  pick("Branch",[["cse","CSE"],["ece","ECE"],["eee","EEE"],["eie","EIE"],["vlsi","EE-VLSI"]],S.br,v=>S.br=v);
+  pick("Honours / Minor",[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,v=>S.track=v);
+  pick("Practice School",[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,v=>S.ps=v);
+  const tl=field("Target CGPA");input(tl,S,"target","e.g. 8.5",10);
+  tl.firstElementChild.addEventListener("input",()=>{$("target").value=S.target;update()});
+  el("button",{type:"button",textContent:"Sign out",onclick:()=>$("auth").click()},f);
+}
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}themeButton()}
+const PAGES=["home","progress","resources","profile"];
+function showTab(p){
+  PAGES.forEach(n=>{(n==="home"?document.querySelector("main"):$(n)).hidden=n!==p;$("t-"+n).toggleAttribute("aria-current",n===p)});
+  document.body.classList.toggle("prof",p!=="home");scrollTo(0,0);
+}
+PAGES.forEach(n=>$("t-"+n).onclick=()=>showTab(n));
+// Add a file on its own line: ["Title", semester, "public URL"],
+const RESOURCES=[
+];
+if(!RESOURCES.length)el("p",{textContent:"No files yet."},$("files"));
+RESOURCES.forEach(([t,n,url])=>el("a",{className:"res",textContent:"Semester "+n+": "+t,href:url,target:"_blank",rel:"noopener"},$("files")));
+const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8a2 2 0 0 0-3-3L5 16z"/></svg>';
+function greet(){
+  const h=document.querySelector("h1");h.textContent=S.name?"Hi "+S.name:"Hi there";
+  const b=el("button",{type:"button",className:"pen",onclick:editName},h);b.innerHTML=PEN;b.setAttribute("aria-label","Edit your name");
+}
+function editName(){
+  const h=document.querySelector("h1");h.textContent="";
+  const i=el("input",{value:S.name??"",maxLength:40},h);i.setAttribute("aria-label","Your name");
+  let done=false;
+  const finish=keep=>{if(done)return;done=true;const n=i.value.trim();if(keep&&n){S.name=n;draw()}else greet()};
+  i.onblur=()=>finish(true);
+  i.onkeydown=e=>{if(e.key!=="Enter"&&e.key!=="Escape")return;finish(e.key==="Enter");h.querySelector(".pen")?.focus()};
+  i.focus();i.select();
+}
+$("pin").onclick=()=>$("auth").click();
 function draw(){
   if(S.br!=="cse"&&!BR[S.br])S.br="cse";
   if(!Object.keys(tracks()).includes(S.track))S.track="";
@@ -337,24 +484,34 @@ function draw(){
       el("div",{textContent:`Semester ${n} (${graded(n)} graded credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
     });
   }else{
-    el("h2",{textContent:"Semester "+S.sem},box);
+    el("h2",{textContent:"Semester "+S.sem},box).append(badge(()=>total(semPairs(S.sem)).g));
     const list=sem(S.sem);
+    if(list.some(canWaive)){
     el("p",{className:"lab",textContent:"Waived course (V grade)"},box);
     select(box,[["","None"],...list.filter(canWaive).map(s=>[s.k,s.name])],waived(S.sem)?.k??"","Waived course",k=>S.waive[pre(S.sem)+S.sem]=k);
     el("p",{className:"lab",textContent:"Max 1 theory course, not Honours/Minor. Needs 60+ in the waiver exam."+(S.sem>2?" Eligibility: CGPA 8.50+ and no backlog up to last year.":"")},box);
+    }
     [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
       if(!subs.length)return;
       el("h3",{textContent:title},box);subs.forEach(s=>subject(box,s));
     });
   }
   update();
+  drawProfile();
 }
 const closeDd=keep=>document.querySelectorAll(".dd").forEach(d=>{if(d!==keep)d.open=false});
 document.addEventListener("click",e=>{if(e.target.isConnected)closeDd(e.target.closest(".dd"))});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDd()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){const o=document.querySelector(".dd[open]");closeDd();o?.querySelector("summary").focus();return}
+  const d=e.target.closest(".dd");
+  if(!d||!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+  e.preventDefault();d.open=true;closeDd(d);
+  const l=[...d.querySelectorAll("[role=option]")],i=l.indexOf(e.target),n=l.length;
+  l[e.key==="Home"?0:e.key==="End"?n-1:e.key==="ArrowDown"?(i+1)%n:i<0?n-1:(i+n-1)%n].focus();
+});
 $("reset").onclick=()=>$("ask").showModal();
 $("no").onclick=()=>$("ask").close();
-$("yes").onclick=()=>{S={...fresh(),mode:S.mode,br:S.br};$("ask").close();draw()};
+$("yes").onclick=()=>{const {mode,br,name,theme,track,ps}=S;S={...fresh(),mode,br,name,theme,track,ps};$("ask").close();$("target").value="";draw()};
 $("copy").onclick=async()=>{
   const text=`${$("label").textContent}: ${$("out").textContent} (${$("pct").textContent})`;
   let ok=true;
@@ -363,15 +520,39 @@ $("copy").onclick=async()=>{
   $("copy").textContent=ok?"Copied":"Couldn’t copy";
   setTimeout(()=>$("copy").textContent="Copy result",1500);
 };
+$("pdf").onclick=()=>{
+  const p=$("print");p.textContent="";
+  el("h1",{textContent:"SiScore result"},p);
+  el("p",{textContent:$("label").textContent+": "+$("out").textContent},p);
+  el("p",{textContent:"Percentage: "+$("pct").textContent+" · Credits counted: "+$("info").textContent},p);
+  const l=S.view==="sg"?[]:series();
+  if(l.length){const t=el("table",{},p);[["Semester","SGPA"],...l.map(([n,g])=>[n,g.toFixed(2)])].forEach(x=>{const tr=el("tr",{},t);x.forEach(v=>el("td",{textContent:v},tr))})}
+  el("p",{textContent:"Generated "+new Date().toLocaleDateString()+". Unofficial, not issued by Silicon University."},p);
+  window.print();
+};
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
 const root=document.documentElement;
 function themeButton(){const dark=root.dataset.theme==="dark";$("theme").innerHTML=(dark?MOON:SUN)+(dark?"Dark":"Light");$("theme").setAttribute("aria-label","Switch to "+(dark?"light":"dark")+" mode")}
-$("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}themeButton()};
+$("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";S.theme=root.dataset.theme;setTheme(S.theme);draw()};
 themeButton();
+const typed=()=>{$("go").disabled=!$("wname").value.trim()};
+$("wname").oninput=typed;
+$("wname").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("welcome").onkeydown=e=>{if(e.key==="Escape")e.preventDefault()};
+$("welcome").oncancel=e=>e.preventDefault();
+$("welcome").onclose=()=>{if(!S.name)$("welcome").showModal()};
+$("go").onclick=()=>{
+  const n=$("wname").value.trim();if(!n)return;
+  S.name=n;try{localStorage.setItem("welcomed","1")}catch(e){}
+  draw();document.documentElement.classList.remove("welcoming");
+  const w=$("welcome");w.classList.add("leave");setTimeout(()=>w.close(),matchMedia("(prefers-reduced-motion:reduce)").matches?0:500);
+};
 $("target").value=S.target??"";
 $("target").oninput=()=>{S.target=$("target").value;update()};
 draw();
+let seen;try{seen=localStorage.getItem("welcomed")}catch(e){}
+if(!seen||!S.name){document.documentElement.classList.add("welcoming");$("wname").value=S.name??"";typed();$("welcome").showModal()}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
@@ -379,7 +560,7 @@ draw();
 if(!window.supabase){$("account").hidden=true;return}
 const db=window.supabase.createClient("https://ienvacjlytqmojpyjaxp.supabase.co","sb_publishable_Qqte0u6GC5o5QY8QOK56Zw_i511iWkY");
 let user=null,timer,last="";
-const say=t=>$("sync").textContent=t;
+const say=t=>$("sync").textContent=$("psync").textContent=t;
 const owner=v=>{try{if(v===undefined)return localStorage.getItem("owner");localStorage.setItem("owner",v)}catch(e){}};
 async function save(){
   if(!user)return true;
@@ -397,9 +578,9 @@ async function start(){
   $("auth").textContent="Sign out";
   const {data,error}=await db.from("saves").select("data").eq("user_id",session.user.id).maybeSingle();
   if(error){console.error(error);say("Signed in, but your saved marks couldn’t load. Refresh to retry.");return}
-  if(data)S={...fresh(),...data.data};
+  if(data)S={...fresh(),...data.data,name:data.data.name||(!owner()||owner()===session.user.id?S.name:"")};
   else if(owner()&&owner()!==session.user.id)S=fresh();
-  user=session.user;owner(user.id);
+  user=session.user;account=user;owner(user.id);
   $("target").value=S.target??"";
   say("Signed in as "+user.email);
   draw();
@@ -410,14 +591,29 @@ $("auth").onclick=async()=>{
     if(error)say("Sign in failed: "+error.message);
     return;
   }
+  if(!user){say("Your marks haven’t synced yet. Refresh before signing out.");return}
   clearTimeout(timer);
   if(!await save())return;
   const {error}=await db.auth.signOut();
   if(error){say("Sign out failed: "+error.message);return}
-  try{localStorage.removeItem("cgpa3");localStorage.removeItem("owner")}catch(e){}
+  try{localStorage.removeItem("cgpa3");localStorage.removeItem("owner");localStorage.removeItem("welcomed")}catch(e){}
   location.reload();
 };
 start();
+})();
+</script>
+<script>
+(()=>{
+const box=document.getElementById("install"),help=document.getElementById("ihelp");
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){box.hidden=true;return}
+let ask=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;help.textContent=""});
+addEventListener("appinstalled",()=>box.hidden=true);
+document.getElementById("ibtn").onclick=async()=>{
+  if(ask){const e=ask;ask=null;e.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  help.textContent=ios?"Tap the Share button, then Add to Home Screen.":"Open your browser menu, then choose Install app or Add to Home screen.";
+};
 })();
 </script>
 </body>
