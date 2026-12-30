@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiScore – CGPA Calculator</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzYzNDFjOSIvPjxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSI0NTYiIHJ4PSI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjMiIHN0cm9rZS13aWR0aD0iMTIiLz48dGV4dCB4PSIyNTYiIHk9IjM2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLCdTZWdvZSBVSScsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMTAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItOSIgZmlsbD0iI2ZmZiI+U2k8L3RleHQ+PC9zdmc+">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#edeafa;--bg2:#f9f8fd;--card:#fff;--ink:#221b46;--mut:#5d5878;--line:#dcd8ea;--acc:#6341c9;--soft:#eee9ff;--on:#fff;--deep:#49318f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);background:var(--bg)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(var(--bg),var(--bg2));color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,footer{width:100%;max-width:34rem;margin:0 auto;padding:1.25rem .75rem}
+.card{background:var(--card);border-radius:28px;padding:1.4rem;margin-bottom:1rem;box-shadow:0 18px 50px rgb(73 49 143/.09)}
+.brand{display:flex;align-items:center;gap:.7rem;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.brand i{display:grid;place-content:center;width:2.8rem;height:2.8rem;border-radius:13px;background:var(--acc);color:var(--on);font-style:normal}
+h1{font-size:1.9rem;line-height:1.2;margin:1.2rem 0 .25rem}
+.card>p{margin:0 0 1rem;color:var(--mut)}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.65rem .75rem;min-width:0}
+input{width:100%}button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:flex;gap:.3rem;background:var(--soft);padding:.3rem;border-radius:18px}
+.seg+.seg{margin-top:.6rem}
+.seg button{flex:1;border:0;background:none;color:var(--acc)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+h2{font-size:1.15rem;margin:0 0 .75rem;display:flex;justify-content:space-between;gap:.5rem}
+h2 small{color:var(--acc)}
+.row{display:grid;gap:.4rem;align-items:center;margin-bottom:.5rem}
+.s{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 2.2rem 2rem}
+.d{grid-template-columns:4rem minmax(0,1fr) minmax(0,1fr) 2rem}
+@media(max-width:480px){.card{padding:1rem}.s input,.d input{padding:.55rem .35rem}}
+.head{color:var(--mut);font-size:.8rem}
+.g{text-align:center;font-weight:700;color:var(--deep);background:var(--soft);border-radius:10px;padding:.45rem 0}
+.x{border:0;padding:.3rem;color:var(--mut)}
+.add{width:100%;border:0;background:var(--soft);color:var(--acc)}
+.result{background:var(--soft)}
+output{display:block;font-size:4.5rem;font-weight:800;line-height:1.1;color:var(--deep)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.75rem 0}
+.tiles div{background:var(--card);border-radius:18px;padding:.7rem 1rem;color:var(--deep)}
+.tiles b{display:block;font-size:1.5rem}
+.acts{display:flex;gap:.5rem}.acts button{flex:1}
+#copy{background:var(--acc);color:var(--on);border:0}
+footer{text-align:center;color:var(--mut);font-size:.9rem}
+select{font:inherit;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem}
+#opts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.opt{flex:1 1 12rem;min-width:0;position:relative;border-bottom:2px solid var(--line);padding:0 .2rem}
+.opt:focus-within{border-color:var(--acc)}
+.opt span{display:block;font-size:.8rem;color:var(--mut)}
+.opt select{appearance:none;border:0;border-radius:0;background:none;padding:.25rem 1.4rem .45rem 0;font-weight:600;cursor:pointer;text-overflow:ellipsis}
+.opt select option{background:var(--card)}
+.opt::after{content:"";position:absolute;right:.45rem;bottom:.85rem;width:.45rem;height:.45rem;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+#semwrap{margin-bottom:1rem}#semwrap p{margin:0 0 .3rem;color:var(--mut)}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--line)}
+.sub.m{grid-template-columns:minmax(0,1fr) 5.2rem 2.2rem}
+.sub small{display:block;color:var(--mut)}
+h3{margin:1.4rem 0 .4rem;font-size:.95rem;color:var(--acc)}
+.sub.std{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 2.2rem 2rem;gap:.4rem}
+.sub.dir{grid-template-columns:minmax(0,1fr) 5.5rem 5.5rem 2rem}
+@media(max-width:480px){.sub.std input{padding:.55rem .35rem}}
+dialog{border:0;color:var(--ink);width:min(22rem,90vw)}
+dialog::backdrop{background:rgb(34 27 70/.45)}
+#yes{background:var(--acc);color:var(--on);border:0}
+.dd{position:relative;margin:.9rem 0}
+.dd summary,.dd button{display:flex;align-items:center;gap:.75rem;text-align:left;cursor:pointer;padding:.7rem .8rem;border-radius:16px}
+.dd summary{list-style:none;background:var(--soft);border:2px solid var(--acc)}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";margin-left:auto;margin-right:.3rem;width:.55rem;height:.55rem;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+.dd[open] summary::after{transform:rotate(225deg)}
+.dd i{display:grid;place-content:center;width:2.5rem;height:2.5rem;flex:none;border-radius:12px;background:var(--acc);color:var(--on);font-style:normal;font-weight:800}
+.dd b,.dd small{display:block;line-height:1.3}.dd small{color:var(--mut);font-weight:400}
+.dd>div{position:absolute;z-index:5;left:0;right:0;top:calc(100% + .4rem);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:.4rem;box-shadow:0 18px 40px rgb(73 49 143/.22)}
+.dd button{width:100%;border:0}
+.dd button[aria-pressed="true"]{background:var(--soft)}
+input[aria-invalid="true"]{border:2px solid #d92d20}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111214;--bg2:#111214;--card:#1a1c1f;--ink:#e8e9eb;--mut:#969aa2;--line:#2e3136;--acc:#9d85f2;--soft:#24262b;--on:#131118;--deep:#e8e9eb}
+:root[data-theme="dark"] .card{box-shadow:none;border:1px solid var(--line)}
+:root[data-theme="dark"] .result{background:var(--card)}
+:root[data-theme="dark"] .tiles div{background:var(--soft)}
+:root[data-theme="dark"] .brand i,:root[data-theme="dark"] .dd i{background:var(--soft);color:var(--acc)}
+:root[data-theme="dark"] .dd summary{border:1px solid var(--line)}
+:root[data-theme="dark"] .dd summary::after,:root[data-theme="dark"] .opt::after{border-color:var(--mut)}
+:root[data-theme="dark"] .seg button,:root[data-theme="dark"] h2 small,:root[data-theme="dark"] h3,:root[data-theme="dark"] .add{color:var(--mut)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:var(--on)}
+:root[data-theme="dark"] .dd>div{box-shadow:0 18px 40px #0009}
+:root[data-theme="dark"] .dd button[aria-pressed="true"]{background:var(--soft)}
+#theme{margin-left:auto;display:flex;align-items:center;gap:.4rem;font-size:.9rem;letter-spacing:0;border-radius:999px;padding:.4rem .8rem}
+#theme svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.by{display:block;font-size:.85rem;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--mut)}
+.by b{font:700 1.15rem "Dancing Script","Segoe Script",cursive;color:var(--acc)}
+footer b{color:var(--acc)}
+.by{white-space:nowrap}.brand{gap:.55rem}#theme{padding:.35rem .6rem}.logo{width:3.4rem;height:3.4rem;flex:none}
+</style>
+<script>
+(()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
+</script>
+</head>
+<body>
+<main>
+<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Calculate your score</h1><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
+<section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output>
+<div class="tiles"><div><b id="pct">–</b>Percentage</div><div><b id="info">0</b>Credits counted</div></div>
+<div class="acts"><button id="copy">Copy result</button><button id="reset">Reset</button></div></section>
+<div id="semwrap"><p>Semester</p><div class="seg" id="sems"></div></div>
+<section class="card" id="inputs"></section>
+</main>
+<footer>Made with <span style="color:var(--acc)">♥&#xFE0E;</span> by <b>Anwesh Dash</b></footer>
+<dialog id="ask" class="card"><p>Reset everything? All your entered marks and SGPAs will be cleared.</p><div class="acts"><button id="no" autofocus>Cancel</button><button id="yes">Reset</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i);
+const PAIR={um:["Constitution of India & Professional Ethics","Environmental Science & Engineering"],ch:["Engineering Chemistry","Engineering Physics"],el:["Basic Electronics Engineering","Basic Electrical Engineering"],me:["Engineering Mechanics","Engineering Thermodynamics"],wk:["Workbench Practices","Engineering Graphics"],mg:["Management & Economics for Engineers","Biology for Engineers"]};
+const OE="Applied Linear Algebra,Stochastic Processes,Numerical Optimization,Simulation & Modelling,Fluid Mechanics,Power Plant Engineering,Project Management,Organizational Behaviour,Entrepreneurship Development,Securities Analysis - Investment & Trading,Circular Economy".split(",");
+const PE=["Artificial Intelligence,Computer Graphics,Advanced Java Programming","Data Mining & Data Warehousing,Cloud Computing,System Programming","Cryptography & Network Security,Realtime Systems,Distributed Databases","Natural Language Processing,Wireless Sensor Networks,Mobile Application Development","Data Visualization & Reporting,Mobile Computing,Bioinformatics Algorithms","Big Data Analytics,Embedded Systems,Blockchain Technology"].map(s=>s.split(","));
+const TRACKS={
+"Honours in CSE":"Statistical Inference,Time Series Analysis,Deep Learning,Generative AI,Nature Inspired Computing",
+"Minor: VLSI Design & Verification":"Semiconductor Devices,CMOS VLSI Design,VLSI Fabrication Technology,VLSI Chip Design & Verification,Analog Integrated Circuit Design",
+"Minor: Smart Energy Systems":"Circuit Theory,Renewable Energy Systems,Basics of Power Systems,Smart Power Systems,Intelligent Transportation & E-Mobility",
+"Minor: Embedded & IoT Design":"Embedded C Programming,Sensors & Transducers,Embedded Systems & Microcontrollers,Realtime Embedded System Design,Industrial Internet of Things",
+"Minor: Business Management":"Digital Marketing & SMO,Human Resource Information Systems,E-Commerce & Supply Chain Management,Financial Management,Business Strategy",
+"Minor: Business Analytics":"Fundamentals of Business Analytics,Data Analytics with Python,Business Statistics & Predictive Modelling,Business Intelligence & Visualization,Business Analytics using Power of AI"};
+const blank=()=>Array.from({length:5},()=>["","",""]);
+const fresh=()=>({br:"cse",view:"cg",src:"marks",sem:1,track:"",ps:"0",pick:{},marks:{},sgpa:{},mode:"si",std:{sg:blank(),sems:[blank()],direct:[["",""],["",""]]}});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem("cgpa3"));if(v&&v.marks&&v.pick)S={...fresh(),...v}}catch(e){}
+const F=(name,c)=>({k:name,name,c});
+const P=(id,c,flip,select,lab)=>{const i=+(S.pick[id]??({me:1,um:1,wk:1})[id]??0)^(flip?1:0);const show=!lab&&(select||S.view==="sg");return{flip:flip?1:0,k:id+(lab?" lab":""),name:PAIR[id][i]+(lab?" Lab":""),c,id:show?id:null,opts:show?PAIR[id]:null}};
+const C=(k,c,opts,def=0)=>{const id=brp()+k;return{k,c,id,opts,name:opts[+(S.pick[id]??def)]||opts[0],label:k}};
+const SE="Power Electronic Devices,Renewable Energy Systems,Basics of Power Systems,Smart Power Systems,Intelligent Transportation & E-Mobility";
+const IT="Operating Systems,Computer Organization & Architecture,Algorithm Design & Analysis,Relational Database Systems,Internet Technology & Applications";
+const AI="Data Mining & Data Warehousing,Artificial Intelligence,Machine Learning Techniques,Human Language Processing,Deep Learning";
+const BM=TRACKS["Minor: Business Management"],BA=TRACKS["Minor: Business Analytics"];
+const minors=(se=true)=>({...(se?{"Minor: Sustainable Energy & E-Mobility":SE}:{}),"Minor: Information Technology":IT,"Minor: AI & Machine Learning":AI,"Minor: Business Management":BM,"Minor: Business Analytics":BA});
+// s3..s6: [theory, labs]. Electives: pe[0] is Program Elective I.
+const BR={
+ece:{
+s3:["Vector Calculus & Fourier Analysis|3;OOP Using Java|3;Signals & Systems|3;Analog Electronic Circuits|4;Circuit Theory|3","OOP Using Java Lab|1;Analog Electronic Circuits Lab|2;Circuit Theory Lab|1"],
+s4:["Complex Analysis & Numerical Methods|3;Programming in Python|3;Digital Electronic Circuits|4;Digital Signal Processing|3","Programming in Python Lab|1;Digital Electronic Circuits Lab|2;Digital Signal Processing Lab|1"],
+s5:["Microprocessors & Microcontrollers|3;Digital VLSI Design|4;Analog Communication|3;Electromagnetic Waves|4","Microprocessors & Microcontrollers Lab|1;Digital VLSI Design Lab|1;Analog Communication Lab|1;Electromagnetic Waves Lab|1"],
+s6:["Digital Communication|3;Microwave Engineering|3;Control Systems Engineering|3","Digital Communication Lab|1;High Frequency Engineering Lab|1"],
+pe:["Solid State Devices,Embedded C Programming,Soft Computing Techniques","IC Fabrication Technology,IoT & Applications,Fiber Optic Communications","Digital IC Design & Verification,Embedded System Design,Introduction to Machine Learning,MEMS & Sensor Design","Analog VLSI Design,Real Time Embedded Systems,Digital Image Processing,Satellite Communication Systems","Low Power VLSI Design,Smart Sensors for IoT,Mobile Communication & Networks,Information Theory & Coding","Design of Semiconductor Memories,Industrial IoT,Adaptive Signal Processing,Antennas & Wave Propagation"],
+tracks:{"Honours in ECE":"Electronic Devices & Modeling,Advanced Electronic Circuits,Advanced Microprocessors & Microcontrollers,Digital Video Processing & Computer Vision,Mixed Signal Design",...minors()}},
+eee:{
+s3:["Vector Calculus & Fourier Analysis|3;OOP Using Java|3;Analog Electronics|3;Circuits & Signals|4;Electromagnetic Theory|3","OOP Using Java Lab|1;Analog Electronics Lab|1;Circuits & Signals Lab|2"],
+s4:["Complex Analysis & Numerical Methods|3;Programming in Python|3;Digital Electronics|3;Electrical Machines|4","Programming in Python Lab|1;Electrical Machines Lab|2;Digital Electronics Lab|1;Electrical & Electronics Design Lab|1"],
+s5:["Control Systems Engineering|3;Electrical Power Transmission & Distribution|3;Electrical & Electronics Measurement|3;Power Electronics|4","Control Systems Engineering Lab|1;Electrical & Electronics Measurement Lab|1;Power Electronics Lab|1"],
+s6:["Fundamentals of MPMC|3;Power Systems Operation & Control|4;Introduction to Digital Signal Processing|3","Fundamentals of MPMC Lab|1;Power Systems Lab|1"],
+pe:["Advanced Electronic Circuits,Soft Computing Techniques,Electrical Safety & Regulations","IoT & Applications,HVDC Transmission,Microwave Engineering","Smart Grid,Electrical Drives,Communication Systems Engineering","Flexible AC Transmission Systems,Advanced Power Electronics,Fiber Optic Communications,Renewable Energy Systems","Power System Protection,Advanced Control Systems,Introduction to VLSI Design,Mobile Communication & Networks","Power Quality,High Voltage Engineering,Digital Image Processing,PLC & SCADA"],
+tracks:{"Honours in EEE":"Design of Electrical Apparatus,Advanced Electrical Machines,Advanced Power Transmission & Distribution,Embedded System Architecture,Electric & Hybrid Vehicles",
+"Minor: VLSI System Design & Verification":"Semiconductor Devices,CMOS VLSI Design,VLSI Fabrication Technology,VLSI Chip Design & Verification,Analog Integrated Circuit Design",
+"Minor: Embedded & IoT System Design":"Embedded C Programming,Sensors & Transducers,Embedded Systems & Microcontrollers,Realtime Embedded System Design,Industrial Internet of Things",
+...minors(false),"Minor: Business Analytics":BA.replace("Fundamentals of","Introduction to")}},
+eie:{
+s3:["Vector Calculus & Fourier Analysis|3;OOP Using Java|3;Basics of Instrumentation|3;Circuit Theory|3;Analog Electronic Circuits|4","OOP Using Java Lab|1;Basics of Instrumentation Lab|1;Analog Electronic Circuits Lab|2"],
+s4:["Complex Analysis & Numerical Methods|3;Programming in Python|3;Transducers & Measurement Systems|3;Digital Electronic Circuits|4","Programming in Python Lab|1;Transducers & Measurement Systems Lab|1;Digital Electronic Circuits Lab|2;Simulation & Design Lab|1"],
+s5:["Introduction to Digital Signal Processing|3;Digital VLSI Design|4;Instrumentation Devices & Systems|4;Communication Systems Engineering|3","Introduction to Digital Signal Processing Lab|1;Digital VLSI Design Lab|1;Instrumentation Devices & Systems Lab|1"],
+s6:["Industrial Automation & Control|3;Microprocessors & Microcontrollers|3;Control Systems Engineering|3","Industrial Automation & Control Lab|1;Microprocessors & Microcontrollers Lab|1"],
+pe:["Solid State Devices,Embedded C Programming,Soft Computing Techniques","IC Fabrication Technology,IoT & Applications,PLC SCADA & Distributed Control Systems","VLSI System Design & Verification,Embedded System Design,Introduction to Machine Learning","Analog VLSI Design,Real Time Embedded Systems,Virtual Instrumentation & DAQ","Low Power VLSI Design,Smart Sensors for IoT,Industrial Instrumentation","Design of Semiconductor Memories,Industrial IoT,MEMS & Sensor Design"],
+tracks:{"Honours in EIE":"Advanced Electronic Circuits,Mechatronics in Manufacturing,Biomedical Instrumentation & Signal Processing,Advanced Sensor Technology,Analytical Instrumentation",...minors()}},
+vlsi:{
+s3:["Vector Calculus & Fourier Analysis|3;Programming in Python|3;Signals & Systems|3;Circuit Theory|3;Analog Circuit Design|4","Programming in Python Lab|1;Circuit Theory Lab|1;Analog Circuit Design Lab|2"],
+s4:["Complex Analysis & Numerical Methods|3;Solid State Devices|3;Digital Circuit Design|4;Communication Systems Engineering|3","Linux & TCL for SSD Lab|1;Digital Circuit Design Lab|2;Communication Systems Engineering Lab|1"],
+s5:["Digital Signal Processing|3;Electromagnetic Waves|4;CMOS Integrated Circuits|4;Electronic System Design|3","Digital Signal Processing Lab|1;Electromagnetic Waves Lab|1;CMOS Integrated Circuits Lab|1;Electronic System Design Lab|1"],
+s6:["Microprocessors & Microcontrollers|3;Analog VLSI Design|3;Control Systems Engineering|3","Microprocessors & Microcontrollers Lab|1;Analog VLSI Design Lab|1"],
+pe:["IC Fabrication Technology,Electronic Design & Automation,Integrated Circuit Packaging","Mixed Signal Design,Low Power VLSI Design,Semiconductor Packaging Materials","SoC Design & Verification,Electronic Devices & Modeling,Advanced Packaging Technologies","SoC Physical Design for Tapeout,Logic Synthesis,Package Design & Simulation","Design of Semiconductor Memories,Formal Methods & Verification,EMC & Signal Integrity","Design for Testability,AI & ML in CAD for VLSI,On Chip Interfaces"],
+tracks:{"Honours in EE (VLSI)":"Computer Organization & Architecture,Advanced Semiconductor Manufacturing,MEMS & Sensor Design,Emerging Memory Devices,Compound Semiconductors",...minors()}}};
+const brp=()=>S.br==="cse"?"":S.br+":";
+const pre=n=>n<3?"":brp();
+const tracks=()=>S.br==="cse"?TRACKS:BR[S.br].tracks;
+const HM=(n,c)=>tracks()[S.track]?[C("Honours/Minor "+n,c,tracks()[S.track].split(","),n-1)]:[];
+function sem(n){
+  const list=a=>a.split(";").map(x=>{const [t,c]=x.split("|");return F(t,+c)});
+  if(n===1||n===2){const f=n===2;return[
+    ...list(f?"Probability & Statistics|3;Data Structures & Algorithms|3":"ODE & Matrix Algebra|3;Computer Programming|3"),
+    P("ch",3,f,!f),P("el",3,f,!f),P("me",2,f,!f),P("um",0,f,!f),P("el",1,f,false,true),
+    ...list(f?"Data Structures & Algorithms Lab|2;Corporate Communication Skills|2":"Computer Programming Lab|2;Communicative & Technical English|2"),
+    P("wk",1,f,!f)]}
+  if(S.br!=="cse"&&n<7){
+    const d=BR[S.br],[th,labs]=d["s"+n],E=i=>C("Program Elective "+["I","II","III","IV","V","VI"][i],3,d.pe[i].split(","));
+    if(n===3)return[...list(th),P("mg",3,false,true),...list(labs+";Summer Internship I|1")];
+    if(n===4)return[...list(th),P("mg",3,true,false),E(0),...HM(1,3),...list(labs)];
+    if(n===5)return[...list(th),E(1),E(2),...HM(2,3),...list(labs+";Soft Skills for Professionals|1;Summer Internship II|1")];
+    return[...list(th),E(3),E(4),E(5),...HM(3,4),...list(labs),C("Skill elective",2,["Emerging Technologies Lab","Entrepreneurship & Innovation"]),F("Technical & Research Writing",1),C("Value addition course",0,["Yoga","NSS","NCC","PES","CPA"])];
+  }
+  if(n===3)return[...list("Discrete Mathematics|3;OOP Using Java|3"),P("mg",3,false,true),...list("Design & Analysis of Algorithms|4;Operating Systems|3;Digital Electronics|3;OOP Using Java Lab|1;Design & Analysis of Algorithms Lab|1;Operating Systems Lab|1;Digital Electronics Lab|1;Summer Internship I|1")];
+  if(n===4)return[...list("Optimization Techniques|3;Programming in Python|3"),P("mg",3,true,false),...list("Computer Organization & Architecture|3;Database Management Systems|4"),C("Program Elective I",3,PE[0]),...HM(1,3),...list("Programming in Python Lab|1;Computer Organization & Architecture Lab|1;Database Management Systems Lab|2;Internet & Web Technology Lab|2")];
+  if(n===5)return[...list("Computer Networks|3;Machine Learning|4;Software Engineering|3;Formal Languages & Automata Theory|3"),C("Program Elective II",3,PE[1]),C("Program Elective III",3,PE[2]),...HM(2,3),...list("Computer Networks Lab|1;Machine Learning Lab|1;Software Engineering Lab|1;Soft Skills for Professionals|1;Summer Internship II|1")];
+  if(n===6)return[...list("Internet of Things|3;Soft Computing|3;Compiler Design|3"),C("Program Elective IV",3,PE[3]),C("Program Elective V",3,PE[4]),C("Program Elective VI",3,PE[5]),...HM(3,4),...list("Internet of Things Lab|1;Soft Computing Lab|1"),C("Skill elective",2,["Emerging Technologies Lab","Entrepreneurship & Innovation"]),F("Technical & Research Writing",1),C("Value addition course",0,["Yoga","NSS","NCC","PES","CPA"])];
+  const school=F("Practice School / Industry Internship",15);
+  if(n===7&&S.ps==="7")return[school,F("Summer Internship III",1)];
+  if(n===7)return[C("Open Elective I",3,OE),F("MOOC I",3),...HM(4,4),...HM(5,4),F("Skill Lab & Project I",2),F("Summer Internship III",1)];
+  if(S.ps==="8")return[school];
+  if(S.ps==="7")return[C("Open Elective II",3,OE,1),F("MOOC II",3),...HM(4,4),...HM(5,4),F("Skill Lab & Project I",2)];
+  return[C("Open Elective II",3,OE,1),F("MOOC II",3),F("Presentation Skills & Technical Seminar",1),F("Project II",8)];
+}
+const num=v=>v===undefined||v===""?NaN:Number(v);
+const GRADES=[[90,10,"O"],[80,9,"E"],[70,8,"A"],[60,7,"B"],[50,6,"C"],[40,5,"D"],[0,0,"U"]];
+const grade=m=>m>=0&&m<=100?GRADES.find(g=>m>=g[0]):null;
+function total(pairs){let c=0,t=0;for(const [cr,p] of pairs)if(p>=0&&p<=10){c+=cr;t+=cr*p}return{c,t,g:c?t/c:null}}
+const semPairs=n=>sem(n).map(s=>{const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
+const credits=n=>sem(n).reduce((a,s)=>a+s.c,0);
+const fix=g=>g===null?"–":g.toFixed(2);
+const ALL=[1,2,3,4,5,6,7,8];
+S.view="cg";
+const PRAC=/ Lab$|^Skill Lab|Internship|^Communicative|^Corporate|^Workbench|^Engineering Graphics|^Soft Skills|Research Writing|^Practice School|^Presentation|^Project II$|^Entrepreneurship & Innovation|^Yoga$|^NSS$|^NCC$|^PES$|^CPA$/;
+const stdPairs=l=>l.map(([,m,c])=>{const g=grade(num(m)),cr=num(c);return[cr>0?cr:0,g&&cr>0?g[1]:NaN]});
+function update(){
+  const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
+  let r;
+  if(std)r=total(sg?stdPairs(S.std.sg):direct?S.std.direct.map(([c,g])=>[num(c)>0?num(c):0,num(c)>0?num(g):NaN]):S.std.sems.flatMap(stdPairs));
+  else r=total(sg?semPairs(S.sem):direct?ALL.map(n=>[credits(n),num(S.sgpa[pre(n)+n])]):ALL.flatMap(semPairs));
+  $("label").textContent=sg?(std?"Your SGPA":"SGPA, semester "+S.sem):"Your CGPA";
+  $("out").textContent=fix(r.g);
+  $("pct").textContent=r.g===null?"–":Math.max(0,(r.g-.5)*10).toFixed(2)+"%";
+  $("info").textContent=sg&&!std?r.c+" / "+credits(S.sem):r.c;
+  document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=g?g[2]:"–"});
+  document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("aria-invalid",!i.validity.valid));
+  try{localStorage.setItem("cgpa3",JSON.stringify(S))}catch(e){}
+}
+function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
+function select(parent,opts,value,label,fn){
+  const s=el("select",{},parent);s.setAttribute("aria-label",label);
+  opts.forEach(([v,t])=>el("option",{value:v,textContent:t},s));
+  s.value=value;s.onchange=()=>{fn(s.value);draw()};
+}
+function input(parent,store,key,label,max){
+  const i=el("input",{type:"number",min:0,max,step:"any",inputMode:"decimal",placeholder:label,value:store[key]??""},parent);
+  i.setAttribute("aria-label",label);i.oninput=()=>{store[key]=i.value;update()};
+}
+function choices(id,key,opts){
+  $(id).textContent="";
+  opts.forEach(([v,t])=>el("button",{textContent:t,onclick:()=>{S[key]=v;draw()}},$(id)).setAttribute("aria-pressed",S[key]===v));
+}
+function gradeBox(row,get){el("span",{className:"g"},row).get=get}
+function btn(parent,text,cls,fn){return el("button",{textContent:text,className:cls,onclick:()=>{fn();draw()}},parent)}
+function cross(row,list,i){btn(row,"✕","x",()=>list.splice(i,1)).setAttribute("aria-label","Remove row")}
+function stdTable(box,title,list){
+  el("h2",{textContent:title},box);
+  el("h3",{textContent:"Subject, marks, credits"},box);
+  list.forEach((s,i)=>{
+    const row=el("div",{className:"sub std"},box);
+    const name=el("input",{value:s[0],placeholder:"Subject "+(i+1)},row);
+    name.setAttribute("aria-label","Subject "+(i+1));name.oninput=()=>{s[0]=name.value;update()};
+    input(row,s,1,"Marks",100);input(row,s,2,"Credits");gradeBox(row,()=>s[1]);cross(row,list,i);
+  });
+  btn(box,"+ Add subject","add",()=>list.push(["","",""]));
+}
+function drawStd(box,sg,direct){
+  const d=S.std;
+  if(sg)stdTable(box,"Your subjects",d.sg);
+  else if(!direct){
+    d.sems.forEach((s,i)=>{stdTable(box,"Semester "+(i+1),s);if(d.sems.length>1)btn(box,"Remove semester "+(i+1),"x",()=>d.sems.splice(i,1))});
+    btn(box,"+ Add semester","add",()=>d.sems.push(blank()));
+  }else{
+    el("h2",{textContent:"Credits and SGPA"},box);
+    d.direct.forEach((s,i)=>{
+      const row=el("div",{className:"sub dir"},box);
+      el("div",{textContent:"Semester "+(i+1)},row);input(row,s,0,"Credits");input(row,s,1,"SGPA",10);cross(row,d.direct,i);
+    });
+    btn(box,"+ Add semester","add",()=>d.direct.push(["",""]));
+  }
+}
+function subject(box,s){
+  const row=el("div",{className:"sub m"},box),name=el("div",{},row);
+  if(s.opts){
+    if(s.label)el("small",{textContent:s.label},name);
+    select(name,s.opts.map((o,i)=>[i,o]),s.opts.indexOf(s.name),s.label||"Subject choice",v=>S.pick[s.id]=+v^(s.flip||0));
+  }else el("div",{textContent:s.name},name);
+  el("small",{textContent:s.c+(s.c===1?" credit":" credits")},name);
+  const key=pre(S.sem)+S.sem+":"+s.k;
+  input(row,S.marks,key,"Marks",100);gradeBox(row,()=>S.marks[key]);
+}
+function dropdown(cur,panel,key,list){
+  const item=(parent,[,icon,title,note])=>{el("i",{textContent:icon},parent);const t=el("span",{},parent);el("b",{textContent:title},t);el("small",{textContent:note},t)};
+  $(cur).textContent="";item($(cur),list.find(o=>o[0]===S[key]));
+  $(panel).textContent="";
+  list.forEach(o=>{const b=el("button",{onclick:()=>{S[key]=o[0];$(cur).parentNode.open=false;draw()}},$(panel));item(b,o);b.setAttribute("aria-pressed",S[key]===o[0])});
+}
+function draw(){
+  if(S.br!=="cse"&&!BR[S.br])S.br="cse";
+  if(!Object.keys(tracks()).includes(S.track))S.track="";
+  const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
+  const MODES=[["si","SU","Silicon University B.Tech","Subjects and credits filled in"],["std","∑","Standard calculator","Your own subjects and credits"]];
+  dropdown("cur","modes","mode",MODES);
+  dropdown("cur3","branches","br",[["cse","CS","CSE","Computer Science & Engineering"],["ece","EC","ECE","Electronics & Communication"],["eee","EE","EEE","Electrical & Electronics"],["eie","EI","EIE","Electronics & Instrumentation"],["vlsi","VL","EE-VLSI","VLSI Design & Technology"]]);
+  $("brwrap").hidden=std;
+  dropdown("cur2","views","view",[["cg","C","CGPA","Overall score across semesters"],["sg","S","SGPA","Score for one semester"]]);
+  choices("srcs","src",[["marks","From subject marks"],["direct","From SGPA"]]);
+  $("srcs").hidden=sg;
+  $("opts").textContent="";$("opts").hidden=std;
+  if(!std){
+    const field=title=>{const l=el("label",{className:"opt"},$("opts"));el("span",{textContent:title},l);return l};
+    select(field("Honours / Minor"),[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
+    select(field("Practice School"),[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
+  }
+  choices("sems","sem",ALL.map(n=>[n,n]));
+  $("semwrap").hidden=std||direct;
+  const box=$("inputs");box.textContent="";
+  if(std)drawStd(box,sg,direct);
+  else if(direct){
+    el("h2",{textContent:"Enter each semester’s SGPA"},box);
+    ALL.forEach(n=>{
+      const row=el("div",{className:"sub"},box);
+      el("div",{textContent:`Semester ${n} (${credits(n)} credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
+    });
+  }else{
+    el("h2",{textContent:"Semester "+S.sem},box);
+    const list=sem(S.sem);
+    [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
+      if(!subs.length)return;
+      el("h3",{textContent:title},box);subs.forEach(s=>subject(box,s));
+    });
+  }
+  update();
+}
+const closeDd=keep=>document.querySelectorAll(".dd").forEach(d=>{if(d!==keep)d.open=false});
+document.addEventListener("click",e=>{if(e.target.isConnected)closeDd(e.target.closest(".dd"))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDd()});
+$("reset").onclick=()=>$("ask").showModal();
+$("no").onclick=()=>$("ask").close();
+$("yes").onclick=()=>{S={...fresh(),mode:S.mode,br:S.br};$("ask").close();draw()};
+$("copy").onclick=async()=>{
+  const text=`${$("label").textContent}: ${$("out").textContent} (${$("pct").textContent})`;
+  let ok=true;
+  try{await navigator.clipboard.writeText(text)}
+  catch(e){const t=el("textarea",{value:text},document.body);t.select();ok=document.execCommand("copy");t.remove()}
+  $("copy").textContent=ok?"Copied":"Couldn’t copy";
+  setTimeout(()=>$("copy").textContent="Copy result",1500);
+};
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+const root=document.documentElement;
+function themeButton(){const dark=root.dataset.theme==="dark";$("theme").innerHTML=(dark?MOON:SUN)+(dark?"Dark":"Light");$("theme").setAttribute("aria-label","Switch to "+(dark?"light":"dark")+" mode")}
+$("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}themeButton()};
+themeButton();
+draw();
+</script>
+</body>
+</html>
