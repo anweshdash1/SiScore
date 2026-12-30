@@ -116,7 +116,29 @@ main{max-width:62rem;display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid
 main>*{grid-column:1}
 #side{grid-column:2;grid-row:1/span 3;position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto}
 #bar{display:none}footer{padding-bottom:1.25rem}}
-@media print{:root,:root[data-theme="dark"]{background:#fff;color-scheme:light}body{display:block;background:#fff;color:#000;min-height:0}body>*{display:none!important}body>#print{display:block!important}#print td,#print th{text-align:left;padding:.3rem 2rem .3rem 0;border-bottom:1px solid #ccc}}
+@media print{
+@page{size:A4;margin:12mm}
+:root,:root[data-theme="dark"]{background:#fff;color-scheme:light;padding:0}
+body{display:block;background:#fff;color:#221b46;min-height:0;font-size:10.5pt}
+body>*{display:none!important}body>#print{display:block!important}
+#print,#print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ph{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}.ph .logo{width:3rem;height:3rem}
+.ph b{display:block;font-size:1.5rem;line-height:1.1}.ph .by b{display:inline;font-size:1.05rem}
+.who{margin-left:auto;text-align:right;color:#5d5878}.who b{font-size:1.1rem;color:#221b46}
+.hero{display:flex;align-items:center;gap:.7rem;background:#6341c9;color:#fff;border-radius:20px;padding:1rem 1.3rem;margin-bottom:1rem;break-inside:avoid}
+.score{margin-right:auto}.score b{display:block;font-size:3.6rem;line-height:1.1}
+.tile{background:#eee9ff;color:#49318f;border-radius:14px;padding:.6rem 1rem;min-width:8rem}.tile b{display:block;font-size:1.3rem}
+.note{color:#5d5878;font-size:.85rem;margin:.4rem 0}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:8rem;background:#f9f8fd;border:1px solid #dcd8ea;border-radius:16px;padding:.6rem 1rem;margin-bottom:1rem;break-inside:avoid}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.75rem}
+.bars i{width:100%;max-width:2.6rem;background:#6341c9;border-radius:6px 6px 0 0}
+.ps{border:1px solid #dcd8ea;border-radius:16px;overflow:hidden;margin-bottom:.9rem;break-inside:avoid}
+.ps h2{margin:0;padding:.5rem .9rem;background:#eee9ff;color:#49318f;font-size:1.05rem}
+.ps table{width:100%;border-collapse:collapse}
+.ps th,.ps td{padding:.3rem .9rem;text-align:center;border-top:1px solid #dcd8ea}
+.ps th{font-size:.75rem;color:#5d5878;font-weight:600}
+.ps th:first-child,.ps td:first-child{text-align:left}
+}
 #tabs{position:fixed;z-index:7;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.5rem;padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
 #tabs button{flex:1;max-width:12rem;border:0}#tabs button[aria-current]{background:var(--soft);color:var(--acc)}
 #bar{bottom:calc(3.6rem + env(safe-area-inset-bottom,0px));padding-bottom:.6rem}body.prof #bar{display:none}
@@ -436,11 +458,17 @@ function showTab(p){
   document.body.classList.toggle("prof",p!=="home");scrollTo(0,0);
 }
 PAGES.forEach(n=>$("t-"+n).onclick=()=>showTab(n));
-// Add a file on its own line: ["Title", semester, "public URL"],
+// Add a file on its own line: ["Title", semester (0 = no semester), "public URL"],
+const SB="https://ienvacjlytqmojpyjaxp.supabase.co/storage/v1/object/public/resources/";
 const RESOURCES=[
+["CSE Curriculum & Syllabus (2025)",0,SB+"UG-BTECH-CSE-2025.pdf"],
+["ECE Curriculum & Syllabus (2025)",0,SB+"UG-BTECH-ECE-2025.pdf"],
+["EEE Curriculum & Syllabus (2025)",0,SB+"UG-BTECH-EEE-2025.pdf"],
+["EIE Curriculum & Syllabus (2025)",0,SB+"UG-BTECH-EIE-2025.pdf"],
+["EE-VLSI Curriculum & Syllabus (2025)",0,SB+"UG-BTECH-EEVLSI-2025.pdf"],
 ];
 if(!RESOURCES.length)el("p",{textContent:"No files yet."},$("files"));
-RESOURCES.forEach(([t,n,url])=>el("a",{className:"res",textContent:"Semester "+n+": "+t,href:url,target:"_blank",rel:"noopener"},$("files")));
+RESOURCES.forEach(([t,n,url])=>el("a",{className:"res",textContent:n?"Semester "+n+": "+t:t,href:url,target:"_blank",rel:"noopener"},$("files")));
 const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8a2 2 0 0 0-3-3L5 16z"/></svg>';
 function greet(){
   const h=document.querySelector("h1");h.textContent=S.name?"Hi "+S.name:"Hi there";
@@ -522,12 +550,50 @@ $("copy").onclick=async()=>{
 };
 $("pdf").onclick=()=>{
   const p=$("print");p.textContent="";
-  el("h1",{textContent:"SiScore result"},p);
-  el("p",{textContent:$("label").textContent+": "+$("out").textContent},p);
-  el("p",{textContent:"Percentage: "+$("pct").textContent+" · Credits counted: "+$("info").textContent},p);
-  const l=S.view==="sg"?[]:series();
-  if(l.length){const t=el("table",{},p);[["Semester","SGPA"],...l.map(([n,g])=>[n,g.toFixed(2)])].forEach(x=>{const tr=el("tr",{},t);x.forEach(v=>el("td",{textContent:v},tr))})}
-  el("p",{textContent:"Generated "+new Date().toLocaleDateString()+". Unofficial, not issued by Silicon University."},p);
+  const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
+  const add=(tag,cls,parent,text)=>el(tag,{className:cls,textContent:text??""},parent);
+  const head=add("div","ph",p);head.append(document.querySelector(".logo").cloneNode(true));
+  const brand=add("div","",head);add("b","",brand,"SiScore");add("b","",add("small","by",brand,"by "),"Anwesh Dash");
+  const who=add("div","who",head);if(S.name)add("b","",who,S.name);
+  add("div","",who,std?"Standard calculator":"Silicon University B.Tech · "+(S.br==="vlsi"?"EE-VLSI":S.br.toUpperCase()));
+  add("div","",who,new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}));
+  const hero=add("div","hero",p),score=add("div","score",hero);
+  add("span","",score,$("label").textContent);add("b","",score,$("out").textContent);
+  [["Percentage",$("pct").textContent],["Credits counted",$("info").textContent]].forEach(([t,v])=>{const d=add("div","tile",hero,t);add("b","",d,v)});
+  if($("hm").textContent)add("p","note",p,$("hm").textContent);
+  const l=sg?[]:series();
+  if(l.length>1){const c=add("div","bars",p);l.forEach(([n,g])=>{const d=add("div","",c);add("span","",d,g.toFixed(2));add("i","",d).style.height=g*7+"%";add("span","",d,"S"+n)})}
+  const table=(title,cols,rows)=>{
+    if(!rows.length)return;
+    const box=add("div","ps",p);add("h2","",box,title);
+    const t=add("table","",box),h=add("tr","",add("thead","",t));cols.forEach(c=>add("th","",h,c));
+    const body=add("tbody","",t);rows.forEach(r=>{const tr=add("tr","",body);r.forEach(v=>add("td","",tr,v))});
+  };
+  const title=(name,pairs)=>{const g=total(pairs).g;return g===null?name:name+" · SGPA "+fix(g)};
+  const cols=["Subject","Marks","Grade","Credits"];
+  const stdTab=(name,list)=>{
+    if(!list.some(x=>x[1]!==""))return;
+    table(title(name,stdPairs(list)),cols,list.map((x,i)=>[x,i]).filter(([x])=>x[0]||x[1]!=="").map(([[n,m,c],i])=>[n||"Subject "+(i+1),m||"–",grade(num(m))?.[2]??"–",c||"–"]));
+  };
+  let hm=false;
+  if(direct){
+    const rows=(std?S.std.direct.map(([c,g],i)=>[i+1,num(c),num(g)]):ALL.map(n=>[n,graded(n),num(S.sgpa[pre(n)+n])]))
+      .filter(([,c,g])=>c>0&&g>=0&&g<=10);
+    table("Semester results",["Semester","Credits","SGPA"],rows.map(([n,c,g])=>["Semester "+n,c,g.toFixed(2)]));
+  }else if(std){
+    if(sg)stdTab("Your subjects",S.std.sg);else S.std.sems.forEach((x,i)=>stdTab("Semester "+(i+1),x));
+  }else{
+    (sg?[S.sem]:ALL).forEach(n=>{
+      const w=waived(n),mark=s=>S.marks[pre(n)+n+":"+s.k]??"";
+      if(!sem(n).some(s=>s.k!==w?.k&&mark(s)!==""))return;
+      table(title("Semester "+n,semPairs(n)),cols,sem(n).map(s=>{
+        const v=s.k===w?.k,m=v?"":mark(s);if(isHM(s))hm=true;
+        return[s.name+(isHM(s)?" *":""),v?"Waived":m||"–",v?"V":grade(num(m))?.[2]??"–",s.c];
+      }));
+    });
+  }
+  if(hm)add("p","note",p,"* Honours/Minor subject, not counted in CGPA or SGPA.");
+  add("p","note",p,"Unofficial result made with SiScore. Not issued by Silicon University.");
   window.print();
 };
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>';
