@@ -128,5 +128,3 @@ be treated as estimates.
 ## Author
 
 **Anwesh Dash**
-
-Made with ♥ using SiScore.
