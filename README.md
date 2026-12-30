@@ -1,6 +1,6 @@
-# SiScore – SGPA & CGPA Calculator
+# SiScore – CGPA Calculator
 
-A mobile-friendly SGPA and CGPA calculator with subjects and credits for Silicon University B.Tech already filled in, plus a standard calculator for everyone else.
+A mobile-friendly CGPA calculator with subjects and credits for Silicon University B.Tech already filled in.
 
 **Live:** https://anwesh-siscore.vercel.app/
 
@@ -12,12 +12,11 @@ A mobile-friendly SGPA and CGPA calculator with subjects and credits for Silicon
 
 **Calculate**
 
-- SGPA from subject marks, and CGPA from marks or existing SGPAs
+- CGPA from subject marks (with live per-semester SGPA badges)
 - CSE, ECE, EEE, EIE and EE-VLSI branches
-- Honours / Minor tracks (GPA shown separately, not counted in CGPA)
-- Practice School in semester 7 or 8
+- Honours / Minor tracks right in their respective semesters (GPA shown separately, not counted in CGPA)
+- Practice School in semester 7 or 8 (synced across both semesters)
 - Course waiver: one eligible theory course per semester
-- Standard calculator with your own subjects and credits
 - Estimated percentage
 
 **Track**

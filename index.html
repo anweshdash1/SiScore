@@ -195,6 +195,11 @@ html.welcoming body>:not(#welcome){visibility:hidden}
 .pen svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 h1 input{font-size:1.4rem;font-weight:700;padding:.3rem .6rem}
 #ibtn{width:100%;background:var(--soft);color:var(--acc);border:0;margin-bottom:.5rem}
+.semopts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.25rem 0 .85rem}
+.semopts .opt{flex:1 1 11rem}
+.semchip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem;font-size:.78rem;color:var(--mut);background:var(--soft);border-radius:999px;padding:.22rem .7rem;margin:-.25rem 0 .7rem}
+.semchip b{color:var(--acc);font-weight:600}
+.pshint{margin:-.45rem 0 .75rem;font-size:.78rem;color:var(--mut)}
 #ihelp:empty{display:none}
 </style>
 <script>
@@ -204,8 +209,8 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 </head>
 <body>
 <main>
-<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Hi there</h1><div id="install"><button type="button" id="ibtn">Install app</button><p class="lab" id="ihelp" role="status"></p></div><div id="account"><button type="button" id="auth">Sign in with Google</button><p class="lab" id="sync" role="status">Optional: sign in to sync your marks across devices.</p></div><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
-<div id="side"><section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output><p class="lab" id="cue">Enter marks or SGPAs to calculate</p>
+<div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Hi there</h1><div id="install"><button type="button" id="ibtn">Install app</button><p class="lab" id="ihelp" role="status"></p></div><div id="account"><button type="button" id="auth">Sign in with Google</button><p class="lab" id="sync" role="status">Optional: sign in to sync your marks across devices.</p></div><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details></div>
+<div id="side"><section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output><p class="lab" id="cue">Enter subject marks to calculate</p>
 <div class="tiles"><div><b id="pct">–</b>Percentage<small>(CGPA − 0.5) × 10</small></div><div><b id="info">0</b>Credits counted</div></div>
 <div class="acts"><button id="copy">Copy result</button><button id="pdf">Save as PDF</button><button id="reset">Reset</button></div><p class="lab" id="hm"></p></section>
 
@@ -213,7 +218,7 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 <div id="semwrap"><p>Semester</p><div class="seg" id="sems"></div></div>
 <section class="card" id="inputs"></section>
 </main>
-<div class="page" id="progress" hidden><section class="card"><h2>Progress</h2><p id="done"></p></section><section class="card"><h2>Backlogs <small id="bcount"></small></h2><div id="backs"></div></section><section class="card" id="trend"><h2>SGPA by semester</h2><p class="lab" id="nochart">Add marks or SGPAs for two semesters to see the chart.</p><div id="chart"></div></section><section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section></div>
+<div class="page" id="progress" hidden><section class="card"><h2>Progress</h2><p id="done"></p></section><section class="card"><h2>Backlogs <small id="bcount"></small></h2><div id="backs"></div></section><section class="card" id="trend"><h2>SGPA by semester</h2><p class="lab" id="nochart">Add marks for two semesters to see the chart.</p><div id="chart"></div></section><section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section></div>
 <div class="page" id="resources" hidden><section class="card"><h2>Resources</h2><div id="files"></div></section></div>
 <div class="page" id="profile" hidden><section class="card"><h2>Profile</h2>
 <div id="pgate"><p>Sign in to save your name, theme, branch and other preferences.</p><button type="button" id="pin">Sign in with Google</button></div>
@@ -223,7 +228,7 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 <dialog id="welcome" aria-labelledby="wh"><div class="wbox"><div class="wlogo" aria-hidden="true">Si</div><h2 id="wh">SiScore</h2><div class="wfield"><input id="wname" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autofocus><button type="button" id="go" aria-label="Continue" disabled>→</button></div></div></dialog>
 <div id="print"></div>
 <footer>Made with <span style="color:var(--acc)">♥&#xFE0E;</span> by <b>Anwesh Dash</b> · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="disclaimer.html" style="color:inherit">Disclaimer</a> · <a href="contact.html" style="color:inherit">Contact</a></footer>
-<dialog id="ask" class="card"><p>Reset everything? All your entered marks and SGPAs will be cleared.</p><div class="acts"><button id="no" autofocus>Cancel</button><button id="yes">Reset</button></div></dialog>
+<dialog id="ask" class="card"><p>Reset everything? All your entered marks will be cleared.</p><div class="acts"><button id="no" autofocus>Cancel</button><button id="yes">Reset</button></div></dialog>
 <script>
 const $=i=>document.getElementById(i);
 const PAIR={um:["Constitution of India & Professional Ethics","Environmental Science & Engineering"],ch:["Engineering Chemistry","Engineering Physics"],el:["Basic Electronics Engineering","Basic Electrical Engineering"],me:["Engineering Mechanics","Engineering Thermodynamics"],wk:["Workbench Practices","Engineering Graphics"],mg:["Management & Economics for Engineers","Biology for Engineers"]};
@@ -547,46 +552,43 @@ function editName(){
 }
 $("pin").onclick=()=>$("auth").click();
 function draw(){
+  S.mode="si";S.view="cg";S.src="marks";
   if(S.br!=="cse"&&!BR[S.br])S.br="cse";
   if(!Object.keys(tracks()).includes(S.track))S.track="";
-  const std=S.mode==="std",sg=S.view==="sg",direct=!sg&&S.src==="direct";
-  const MODES=[["si","SU","Silicon University B.Tech","Subjects and credits filled in"],["std","∑","Standard calculator","Your own subjects and credits"]];
-  dropdown("cur","modes","mode",MODES);
   dropdown("cur3","branches","br",[["cse","CS","CSE","Computer Science & Engineering"],["ece","EC","ECE","Electronics & Communication"],["eee","EE","EEE","Electrical & Electronics"],["eie","EI","EIE","Electronics & Instrumentation"],["vlsi","VL","EE-VLSI","VLSI Design & Technology"]]);
-  $("brwrap").hidden=std;
-  dropdown("cur2","views","view",[["cg","C","CGPA","Overall score across semesters"],["sg","S","SGPA","Score for one semester"]]);
-  choices("srcs","src",[["marks","From subject marks"],["direct","From SGPA"]]);
-  $("srcs").hidden=sg;
-  $("opts").textContent="";$("opts").hidden=std;
-  if(!std){
-    const field=title=>{const l=el("label",{className:"opt"},$("opts"));el("span",{textContent:title},l);return l};
-    select(field("Honours / Minor"),[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
-    select(field("Practice School"),[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
-  }
   S.cycle=cycle();choices("sems","sem",ALL.map(n=>[n,n]));
-  $("semwrap").hidden=std||direct;
   const box=$("inputs");box.textContent="";
-  if(std)drawStd(box,sg,direct);
-  else if(direct){
-    el("h2",{textContent:"Enter each semester’s SGPA"},box);
-    ALL.forEach(n=>{
-      const row=el("div",{className:"sub"},box);
-      el("div",{textContent:`Semester ${n} (${graded(n)} graded credits)`},row);input(row,S.sgpa,pre(n)+n,"SGPA",10);
-    });
-  }else{
-    const h=el("h2",{},box),ttl=el("span",{className:"ttl",textContent:"Semester "+S.sem},h);
-    if(S.sem<3)cycleMenu(ttl);
-    h.append(badge(()=>total(semPairs(S.sem)).g));
-    const list=sem(S.sem);
-    if(list.some(canWaive)){
+  const h=el("h2",{},box),ttl=el("span",{className:"ttl",textContent:"Semester "+S.sem},h);
+  if(S.sem<3)cycleMenu(ttl);
+  h.append(badge(()=>total(semPairs(S.sem)).g));
+  const brLabel=S.br==="vlsi"?"EE-VLSI":S.br.toUpperCase();
+  const wSub=waived(S.sem);
+  const chip=el("div",{className:"semchip"},box);
+  el("b",{textContent:brLabel},chip);
+  chip.append(" · "+graded(S.sem)+" graded credits"+(wSub?" + "+wSub.c+" V":"")+(S.track&&(S.sem===4||S.sem===5||S.sem===6||(S.sem===7&&S.ps!=="7")||(S.sem===8&&S.ps==="7"))?" · "+S.track:""));
+  const hasHM=S.sem===4||S.sem===5||S.sem===6||(S.sem===7&&S.ps!=="7")||(S.sem===8&&S.ps==="7");
+  const hasPS=S.sem===7||S.sem===8;
+  if(hasHM||hasPS){
+    const so=el("div",{className:"semopts"},box);
+    const field=title=>{const l=el("label",{className:"opt"},so);el("span",{textContent:title},l);return l};
+    if(hasPS)select(field("Practice School"),[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
+    if(hasHM)select(field("Honours / Minor"),[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
+  }
+  if(hasPS){
+    const psMsg=S.ps==="7"?"Synced with Sem 8: Practice School in Sem 7, regular courses in Sem 8."
+      :S.ps==="8"?"Synced with Sem 7: regular courses in Sem 7, Practice School in Sem 8."
+      :"Synced across Sem 7 & 8. Pick a semester here to switch.";
+    el("p",{className:"pshint",textContent:psMsg},box);
+  }
+  const list=sem(S.sem);
+  if(list.some(canWaive)){
     el("p",{className:"lab",textContent:"Waived course (if any)"},box);
     select(box,[["","None"],...list.filter(canWaive).map(s=>[s.k,s.name])],waived(S.sem)?.k??"","Waived course",k=>S.waive[pre(S.sem)+S.sem]=k);
-    }
-    [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
-      if(!subs.length)return;
-      el("h3",{textContent:title},box);subs.forEach(s=>subject(box,s));
-    });
   }
+  [["Theory",list.filter(s=>!PRAC.test(s.name))],["Practical",list.filter(s=>PRAC.test(s.name))]].forEach(([title,subs])=>{
+    if(!subs.length)return;
+    el("h3",{textContent:title},box);subs.forEach(s=>subject(box,s));
+  });
   update();
   drawProfile();
 }
