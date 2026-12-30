@@ -2,7 +2,7 @@
 
 A CGPA and SGPA calculator for Silicon University B.Tech students, made by Anwesh Dash.
 
-**Live site:** `https://anweshdash1.github.io/siscore/`
+**Live site:** https://anweshdash1.github.io/SiScore/
 
 ## Features
 
@@ -30,27 +30,6 @@ Percentage = (CGPA or SGPA − 0.5) × 10
 ## Privacy
 
 Entered marks are saved in your own browser and are not sent to any server.
-
-## Run it locally
-
-Open `index.html` in a browser. There is nothing to install.
-
-## Update the site
-
-Edit `index.html`, then run:
-
-```bash
-git add index.html
-git commit -m "describe your change"
-git push
-```
-
-GitHub Pages usually updates within a few minutes.
-
-## Planned
-
-- Optional Google sign-in with Supabase
-- Saving scores to your account
 
 ## Note
 
