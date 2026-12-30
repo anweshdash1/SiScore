@@ -88,10 +88,12 @@ dialog::backdrop{background:rgb(34 27 70/.45)}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 h2 small{white-space:nowrap;align-self:center}
 h2 .dd{margin:0}
-h2 .dd summary{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem;font-size:.85rem;color:var(--acc);border:1px solid var(--acc);border-radius:999px;white-space:nowrap}
-h2 .dd summary::after{width:.4rem;height:.4rem;margin:0 0 .2rem}
+h2 .dd summary{display:flex;align-items:center;gap:.5rem;padding:.3rem .7rem;font-size:.85rem;color:var(--acc);border:1px solid var(--acc);border-radius:999px;white-space:nowrap;max-width:100%}
+h2 .dd summary::after{width:.4rem;height:.4rem;margin:0 0 .2rem;flex:none}
 h2 .dd[open] summary::after{margin:.2rem 0 0}
-h2 .dd>div{left:0;right:auto;width:12rem;font-size:1rem}
+h2 .dd>div{left:0;right:auto;min-width:12rem;width:max-content;max-width:min(19rem,84vw);font-size:.95rem}
+h2 .dd button{font-weight:600;line-height:1.3}
+h2 .dd summary span{overflow:hidden;text-overflow:ellipsis;max-width:14rem}
 input[aria-invalid="true"]{border:2px solid #d92d20}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111214;--bg2:#111214;--card:#1a1c1f;--ink:#e8e9eb;--mut:#969aa2;--line:#2e3136;--acc:#9d85f2;--soft:#24262b;--on:#131118;--deep:#e8e9eb}
 :root[data-theme="dark"] .card{box-shadow:none;border:1px solid var(--line)}
@@ -436,16 +438,29 @@ function choices(id,key,opts){
   $(id).textContent="";
   opts.forEach(([v,t])=>el("button",{textContent:t,onclick:()=>{S[key]=v;draw()}},$(id)).setAttribute("aria-pressed",S[key]===v));
 }
+// Reusable pill dropdown beside the semester heading (matches Chemistry/Physics cycle style).
+function pillMenu(h,shown,opts,curVal,ariaLabel,onPick){
+  const d=el("details",{className:"dd"},h),sum=el("summary",{},d),menu=el("div",{},d);
+  sum.setAttribute("aria-label",ariaLabel);
+  el("span",{textContent:shown},sum);
+  menu.setAttribute("role","listbox");
+  opts.forEach(([v,t])=>{
+    const b=el("button",{type:"button",textContent:t,onclick:()=>{onPick(v);draw();$("inputs").querySelector("summary")?.focus()}},menu);
+    b.setAttribute("role","option");b.setAttribute("aria-selected",curVal===v);
+  });
+}
 // Menu beside the semester 1 and 2 headings to pick the cycle. Sem 2 is always the opposite of sem 1.
 function cycleMenu(h){
-  const d=el("details",{className:"dd"},h),sum=el("summary",{},d),menu=el("div",{},d);
-  menu.setAttribute("role","listbox");
   const second=S.sem===2,flip=v=>v==="ch"?"ph":"ch",shown=second?flip(S.cycle):S.cycle;
-  sum.textContent=shown==="ch"?"Chemistry cycle":"Physics cycle";
-  [["ch","Chemistry cycle"],["ph","Physics cycle"]].forEach(([v,t])=>{
-    const b=el("button",{type:"button",textContent:t,onclick:()=>{S.cycle=second?flip(v):v;draw();$("inputs").querySelector("summary").focus()}},menu);
-    b.setAttribute("role","option");b.setAttribute("aria-selected",shown===v);
-  });
+  pillMenu(h,shown==="ch"?"Chemistry cycle":"Physics cycle",[["ch","Chemistry cycle"],["ph","Physics cycle"]],shown,"Cycle",v=>S.cycle=second?flip(v):v);
+}
+function psMenu(h){
+  const lbl=S.ps==="7"?"Practice School: Sem 7":S.ps==="8"?"Practice School: Sem 8":"Practice School: None";
+  pillMenu(h,lbl,[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
+}
+function hmMenu(h){
+  const lbl=S.track||"Honours / Minor";
+  pillMenu(h,lbl,[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
 }
 function gradeBox(row,get){el("span",{className:"g"},row).get=get}
 function btn(parent,text,cls,fn){return el("button",{textContent:text,className:cls,onclick:()=>{fn();draw()}},parent)}
@@ -559,21 +574,17 @@ function draw(){
   S.cycle=cycle();choices("sems","sem",ALL.map(n=>[n,n]));
   const box=$("inputs");box.textContent="";
   const h=el("h2",{},box),ttl=el("span",{className:"ttl",textContent:"Semester "+S.sem},h);
+  const hasHM=S.sem===4||S.sem===5||S.sem===6||(S.sem===7&&S.ps!=="7")||(S.sem===8&&S.ps==="7");
+  const hasPS=S.sem===7||S.sem===8;
   if(S.sem<3)cycleMenu(ttl);
+  if(hasPS)psMenu(ttl);
+  if(hasHM)hmMenu(ttl);
   h.append(badge(()=>total(semPairs(S.sem)).g));
   const brLabel=S.br==="vlsi"?"EE-VLSI":S.br.toUpperCase();
   const wSub=waived(S.sem);
   const chip=el("div",{className:"semchip"},box);
   el("b",{textContent:brLabel},chip);
-  chip.append(" · "+graded(S.sem)+" graded credits"+(wSub?" + "+wSub.c+" V":"")+(S.track&&(S.sem===4||S.sem===5||S.sem===6||(S.sem===7&&S.ps!=="7")||(S.sem===8&&S.ps==="7"))?" · "+S.track:""));
-  const hasHM=S.sem===4||S.sem===5||S.sem===6||(S.sem===7&&S.ps!=="7")||(S.sem===8&&S.ps==="7");
-  const hasPS=S.sem===7||S.sem===8;
-  if(hasHM||hasPS){
-    const so=el("div",{className:"semopts"},box);
-    const field=title=>{const l=el("label",{className:"opt"},so);el("span",{textContent:title},l);return l};
-    if(hasPS)select(field("Practice School"),[["0","None"],["7","Semester 7"],["8","Semester 8"]],S.ps,"Practice School",v=>S.ps=v);
-    if(hasHM)select(field("Honours / Minor"),[["","None"],...Object.keys(tracks()).map(t=>[t,t])],S.track,"Honours or Minor",v=>S.track=v);
-  }
+  chip.append(" · "+graded(S.sem)+" graded credits"+(wSub?" + "+wSub.c+" V":"")+(S.track&&hasHM?" · "+S.track:""));
   if(hasPS){
     const psMsg=S.ps==="7"?"Synced with Sem 8: Practice School in Sem 7, regular courses in Sem 8."
       :S.ps==="8"?"Synced with Sem 7: regular courses in Sem 7, Practice School in Sem 8."
