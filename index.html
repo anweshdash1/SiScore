@@ -90,6 +90,9 @@ input[aria-invalid="true"]{border:2px solid #d92d20}
 footer b{color:var(--acc)}
 .by{white-space:nowrap}.brand{gap:.55rem}#theme{padding:.35rem .6rem}.logo{width:3.4rem;height:3.4rem;flex:none}
 .lab{margin:.3rem 0;font-size:.8rem;color:var(--mut)}
+#target{display:block;width:100%;margin-top:.5rem}
+#hm,#need{font-size:1rem;font-weight:600;line-height:1.4;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:.6rem .8rem;margin:.75rem 0 0}
+#hm:empty{display:none}
 </style>
 <script>
 (()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}
@@ -101,7 +104,8 @@ document.documentElement.dataset.theme=t==="dark"?"dark":"light"})();
 <div class="card"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#6341c9"/><rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="12"/><text x="256" y="368" text-anchor="middle" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="310" font-weight="800" letter-spacing="-9" fill="#fff">Si</text></svg><span>SiScore<small class="by">by <b>Anwesh Dash</b></small></span><button type="button" id="theme"></button></div><h1>Calculate your score</h1><details class="dd" id="dd"><summary id="cur"></summary><div id="modes"></div></details><details class="dd" id="brwrap"><summary id="cur3"></summary><div id="branches"></div></details><details class="dd"><summary id="cur2"></summary><div id="views"></div></details><div class="seg" id="srcs"></div><div id="opts"></div></div>
 <section class="card result" aria-live="polite"><b id="label"></b><output id="out">–</output>
 <div class="tiles"><div><b id="pct">–</b>Percentage</div><div><b id="info">0</b>Credits counted</div></div>
-<div class="acts"><button id="copy">Copy result</button><button id="reset">Reset</button></div></section>
+<div class="acts"><button id="copy">Copy result</button><button id="reset">Reset</button></div><p class="lab" id="hm"></p></section>
+<section class="card" id="goal"><label for="target"><b>Target CGPA</b> <span style="color:var(--mut)">(optional)</span></label><input type="number" id="target" min="0" max="10" step="any" inputmode="decimal" placeholder="e.g. 8.5"><p class="lab" id="need" aria-live="polite"></p></section>
 <div id="semwrap"><p>Semester</p><div class="seg" id="sems"></div></div>
 <section class="card" id="inputs"></section>
 </main>
@@ -198,13 +202,31 @@ const GRADES=[[90,10,"O"],[80,9,"E"],[70,8,"A"],[60,7,"B"],[50,6,"C"],[40,5,"D"]
 const grade=m=>m>=0&&m<=100?GRADES.find(g=>m>=g[0]):null;
 function total(pairs){let c=0,t=0;for(const [cr,p] of pairs)if(p>=0&&p<=10){c+=cr;t+=cr*p}return{c,t,g:c?t/c:null}}
 // Course waiver: at most one theory course per semester, never Honours/Minor. V earns credit but no grade points.
-const canWaive=s=>!PRAC.test(s.name)&&!s.k.startsWith("Honours");
+const isHM=s=>s.k.startsWith("Honours");
+const canWaive=s=>!PRAC.test(s.name)&&!isHM(s)&&!s.k.startsWith("MOOC");
 const waived=n=>sem(n).find(s=>s.k===S.waive[pre(n)+n]&&canWaive(s));
 const graded=n=>credits(n)-(waived(n)?.c??0);
-const semPairs=n=>sem(n).map(s=>{if(s.k===waived(n)?.k)return[s.c,NaN];const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
-const credits=n=>sem(n).reduce((a,s)=>a+s.c,0);
+const semPairs=n=>sem(n).filter(s=>!isHM(s)).map(s=>{if(s.k===waived(n)?.k)return[s.c,NaN];const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
+const credits=n=>sem(n).filter(s=>!isHM(s)).reduce((a,s)=>a+s.c,0);
 const fix=g=>g===null?"–":g.toFixed(2);
 const ALL=[1,2,3,4,5,6,7,8];
+const hmPairs=n=>sem(n).filter(isHM).map(s=>{const g=grade(num(S.marks[pre(n)+n+":"+s.k]));return[s.c,g?g[1]:NaN]});
+function extras(std,sg,r){
+  const h=std?{g:null}:total((sg?[S.sem]:ALL).flatMap(hmPairs));
+  $("hm").textContent=h.g===null?"":"Honours/Minor GPA (not in CGPA): "+fix(h.g);
+  $("goal").hidden=std||sg;
+  if(std||sg)return;
+  const t=num(S.target),all=ALL.reduce((a,n)=>a+graded(n),0),left=all-r.c,pts=r.g===null?0:r.g*r.c,up=x=>(Math.ceil(x*100-1e-7)/100).toFixed(2);
+  let msg="Enter a target to see what you need.";
+  if(t>0&&t<=10){
+    const need=(t*all-pts)/left;
+    if(left<=0)msg=pts/all>=t-1e-9?"Target reached.":"All credits are entered, and the target was not reached.";
+    else if(need>10+1e-9)msg="Not possible. The best you can reach is "+((pts+10*left)/all).toFixed(2)+".";
+    else if(need<=5)msg="Passing every remaining course is enough ("+left+" credits left).";
+    else msg="You need an average of "+up(need)+" grade points over the remaining "+left+" credits.";
+  }
+  $("need").textContent=msg;
+}
 S.view="cg";
 const PRAC=/ Lab$|^Skill Lab|Internship|^Communicative|^Corporate|^Workbench|^Engineering Graphics|^Soft Skills|Research Writing|^Practice School|^Presentation|^Project II$|^Entrepreneurship & Innovation|^Yoga$|^NSS$|^NCC$|^PES$|^CPA$/;
 const stdPairs=l=>l.map(([,m,c])=>{const g=grade(num(m)),cr=num(c);return[cr>0?cr:0,g&&cr>0?g[1]:NaN]});
@@ -218,6 +240,7 @@ function update(){
   $("pct").textContent=r.g===null?"–":Math.max(0,(r.g-.5)*10).toFixed(2)+"%";
   const v=std?0:(sg?[S.sem]:ALL).reduce((a,n)=>a+(waived(n)?.c??0),0);
   $("info").textContent=(sg&&!std?r.c+" / "+graded(S.sem):r.c)+(v?" + "+v+" V":"");
+  extras(std,sg,r);
   document.querySelectorAll(".g").forEach(e=>{const g=grade(num(e.get()));e.textContent=e.dataset.v?"V":g?g[2]:"–"});
   document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("aria-invalid",!i.validity.valid));
   try{localStorage.setItem("cgpa3",JSON.stringify(S))}catch(e){}
@@ -345,6 +368,8 @@ const root=document.documentElement;
 function themeButton(){const dark=root.dataset.theme==="dark";$("theme").innerHTML=(dark?MOON:SUN)+(dark?"Dark":"Light");$("theme").setAttribute("aria-label","Switch to "+(dark?"light":"dark")+" mode")}
 $("theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}themeButton()};
 themeButton();
+$("target").value=S.target??"";
+$("target").oninput=()=>{S.target=$("target").value;update()};
 draw();
 </script>
 </body>
