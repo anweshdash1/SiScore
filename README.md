@@ -1,129 +1,113 @@
 # SiScore – SGPA & CGPA Calculator
 
-SiScore is a lightweight, mobile-friendly web application for
-calculating SGPA and CGPA. It includes preconfigured subjects and
-credits for Silicon University B.Tech students, along with a standard
-calculator for general use.
+A mobile-friendly SGPA and CGPA calculator with subjects and credits for Silicon University B.Tech already filled in, plus a standard calculator for everyone else.
 
-**Developed by Anwesh Dash**
+**Live:** https://anwesh-siscore.vercel.app/
+
+![SiScore](og-image.png)
+
+> SiScore is an independent student project. It is not affiliated with or endorsed by Silicon University.
 
 ## Features
 
-- Calculate SGPA using subject marks.
-- Calculate CGPA across multiple semesters.
-- Enter existing SGPAs directly.
-- Preconfigured Silicon University B.Tech subjects and credits.
-- Standard calculator for other students.
-- Estimated percentage conversion.
-- Track academic progress and backlogs.
-- Visualize semester-wise SGPA.
-- Set a target CGPA.
-- Support for applicable honours, minor and subject waivers.
-- Download results as PDF through the browser’s print feature.
-- Copy calculated results to the clipboard.
-- Light and dark themes.
-- Automatic local storage.
-- Optional Google sign-in and cloud synchronization.
-- Installable web application interface.
+**Calculate**
 
-## Technologies Used
+- SGPA from subject marks, and CGPA from marks or existing SGPAs
+- CSE, ECE, EEE, EIE and EE-VLSI branches
+- Honours / Minor tracks (GPA shown separately, not counted in CGPA)
+- Practice School in semester 7 or 8
+- Course waiver: one eligible theory course per semester
+- Standard calculator with your own subjects and credits
+- Estimated percentage
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Supabase for authentication and cloud storage
-- Google OAuth
-- Vercel for deployment
+**Track**
 
-## Project Structure
+- Semester-wise SGPA progress
+- Backlog list
+- Target CGPA, with the average you need to reach it
 
-``` text
-SiScore/
-├── contact.html
-├── disclaimer.html
-├── icon-180.png
-├── icon-192.png
-├── icon-512.png
-├── index.html
-├── manifest.webmanifest
-├── og-image.png
-├── privacy.html
-├── publish.py
-├── README.md
-└── terms.html
-```
+**Use anywhere**
 
-## Getting Started
+- Save results as PDF or copy them
+- Curriculum and syllabus PDFs for each branch
+- Light and dark themes
+- Installable on your home screen
+- Saves in your browser, with optional Google sign-in to sync across devices
 
-### 1. Clone the repository
-
-``` bash
-git clone <your-repository-url>
-cd <your-repository-folder>
-```
-
-### 2. Run locally
-
-You can serve the application using Python:
-
-``` bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-### 3. Calculate your result
-
-1.  Choose the Silicon University or standard calculator.
-2.  Select the calculation mode.
-3.  Enter subject marks or existing SGPAs.
-4.  View your calculated SGPA or CGPA.
-5.  Optionally copy or export your result.
-
-## Grade Point Table
+## Grading
 
 | Marks    | Grade | Grade point |
-|----------|-------|------------:|
-| 90–100   | O     |          10 |
-| 80–89    | E     |           9 |
-| 70–79    | A     |           8 |
-| 60–69    | B     |           7 |
-| 50–59    | C     |           6 |
-| 40–49    | D     |           5 |
-| Below 40 | U     |           0 |
+|----------|:-----:|:-----------:|
+| 90–100   | O     | 10          |
+| 80–89    | E     | 9           |
+| 70–79    | A     | 8           |
+| 60–69    | B     | 7           |
+| 50–59    | C     | 6           |
+| 40–49    | D     | 5           |
+| Below 40 | U     | 0           |
 
-These are the grade boundaries implemented in SiScore.
+A waived course (grade V) earns credit but no grade points.
 
-## Percentage Conversion
-
-SiScore uses the following formula:
-
-``` text
+```text
 Percentage = (CGPA − 0.5) × 10
 ```
 
-The displayed percentage is rounded to two decimal places and cannot
-fall below zero. This conversion should be treated as an estimate and
-verified against official university rules.
+The percentage is an estimate. Check it against official university rules.
 
-## Data Storage
+## Tech stack
 
-SiScore stores calculation data locally in the browser. Users can
-optionally sign in with Google to synchronize their saved data across
-devices.
+| Technology | Used for |
+|------------|----------|
+| HTML5, CSS3 | Page structure, responsive layout, light and dark themes, print styles |
+| Vanilla JavaScript | Calculations and UI, with no framework or build step |
+| localStorage | Saving entries in the browser |
+| Supabase (supabase-js 2.120.0) | Authentication, cloud saves and resource files |
+| Google OAuth | Sign-in |
+| Web app manifest | Installing to the home screen |
+| Google Fonts | Sora and Dancing Script |
+| Vercel | Hosting |
+| Python, Git | Auto-publishing with `publish.py` |
 
-The application uses Supabase for authentication and cloud storage.
+## Run locally
 
-## Deployment
+```bash
+git clone https://github.com/anweshdash1/SiScore.git
+cd SiScore
+python -m http.server 8000
+```
 
-The project is designed as a static web application and can be deployed
-using Vercel or another static hosting platform.
+Open http://localhost:8000.
 
-## Disclaimer
+If you fork the project, replace the Supabase URL and publishable key in `index.html` with your own. Cloud sync needs a `saves` table with `user_id` and `data` (JSON) columns, Row Level Security so users can access only their own row, and Google sign-in enabled.
 
-SiScore is an unofficial academic calculator and is not issued by
-Silicon University. Calculated results and percentage conversions should
-be treated as estimates.
+## Project structure
+
+```text
+├── index.html              # The whole app
+├── privacy.html
+├── terms.html
+├── disclaimer.html
+├── contact.html
+├── manifest.webmanifest    # Install settings
+├── icon-180.png
+├── icon-192.png
+├── icon-512.png
+├── og-image.png            # Link preview image
+├── publish.py              # Auto commit and push on save
+└── README.md
+```
+
+## Publishing changes
+
+```bash
+python publish.py
+```
+
+This watches the files listed in the script, then commits and pushes them when saved. Everything listed becomes public.
+
+## Feedback
+
+Found a wrong subject or credit? Email [anweshdash.tech@gmail.com](mailto:anweshdash.tech@gmail.com) with your branch, semester and a screenshot.
 
 ## Author
 
